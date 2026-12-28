@@ -1,0 +1,17 @@
+{
+  "name": "school-website",
+  "version": "1.0.0",
+  "description": "เว็บไซต์โรงเรียนตัวอย่างวิทยา - Responsive School Website with Calendar and News",
+  "scripts": {
+    "start": "serve -l 5000 .",
+    "dev": "serve -l 5000 .",
+    "lint": "eslint ."
+  },
+  "keywords": ["school", "html", "css", "javascript", "responsive"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "serve": "^14.2.4"
+  }
+}

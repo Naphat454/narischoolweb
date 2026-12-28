@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>โรงเรียนตัวอย่างวิทยา – หน้าหลัก</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=27" />
+  </head>
+  <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="admin-bar" id="admin-bar" hidden>
+      <div class="wrap admin-bar-inner">
+        <span class="admin-bar-status">
+          <i class="status-dot"></i>
+          โหมดผู้ดูแลระบบ: <b id="admin-bar-user">admin</b>
+        </span>
+        <div class="admin-bar-actions">
+          <button type="button" class="abar-btn primary" id="open-admin-bar">
+            จัดการเนื้อหา
+          </button>
+          <button type="button" class="abar-btn" id="open-cal-admin-bar">
+            + เพิ่มกิจกรรมปฏิทิน
+          </button>
+          <button type="button" class="abar-btn danger" id="logout-bar">
+            ออกจากระบบ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="wrap">
+        <a class="brand" href="#top"
+          ><span class="logo"
+            ><b>น</b
+            ><img
+              src="images/school3.jpg"
+              alt="โลโก้โรงเรียนนารีนุกูล"
+              onload="this.parentNode.classList.add('has')"
+              onerror="this.remove()" /></span
+          ><span id="site-brand-text">โรงเรียนนารีนุกูล</span></a
+        >
+        <div class="links" id="nav-links">
+          <a class="nav-pill" href="#top">หน้าแรก</a>
+
+          <div class="nav-dd">
+            <button
+              type="button"
+              class="nav-pill nav-dd-btn"
+              aria-expanded="false"
+            >
+              <span>เกี่ยวกับโรงเรียน</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dd-menu" role="menu">
+              <a href="http://narinukun.ac.th/datashow_24961" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span>ประวัติโรงเรียน</span>
+              </a>
+              <a href="http://narinukun.ac.th/datashow_24963" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
+                <span>วิสัยทัศน์ พันธกิจ</span>
+              </a>
+              <a href="http://narinukun.ac.th/datashow_77640" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M6 9v6M6 12h12v3"/></svg></span>
+                <span>โครงสร้างการบริหารงาน</span>
+              </a>
+              <a href="#staff">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span>ทำเนียบผู้บริหาร</span>
+              </a>
+              <a href="http://narinukun.ac.th/school-board" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span>คณะกรรมการสถานศึกษา</span>
+              </a>
+              <a href="http://narinukun.ac.th/datashow_27266" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+                <span>อาคารสถานที่</span>
+              </a>
+              <a href="http://narinukun.ac.th/datashow_24972" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
+                <span>ข้อมูลครูและบุคลากร</span>
+              </a>
+              <a href="http://narinukun.ac.th/datashow_42008" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                <span>ข้อมูลนักเรียน</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="nav-dd">
+            <button
+              type="button"
+              class="nav-pill nav-dd-btn"
+              aria-expanded="false"
+            >
+              <span>การศึกษา</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dd-menu" role="menu">
+              <a href="#calendar">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+                <span>ปฏิทินวิชาการ</span>
+              </a>
+              <a href="http://narinukun.ac.th/person_2" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                <span>กลุ่มสาระการเรียนรู้</span>
+              </a>
+              <a href="http://narinukun.ac.th/workteacher" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+                <span>ผลงานอาจารย์</span>
+              </a>
+              <a href="http://narinukun.ac.th/workstudent" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9 9.1 8z"/></svg></span>
+                <span>ผลงานนักเรียน</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="nav-dd">
+            <button
+              type="button"
+              class="nav-pill nav-dd-btn"
+              aria-expanded="false"
+            >
+              <span>ข่าวประชาสัมพันธ์</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dd-menu" role="menu">
+              <a href="#news">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2z"/><path d="M10 6h8M10 10h8M10 14h5"/></svg></span>
+                <span>ข่าวสารและกิจกรรม</span>
+              </a>
+              <a href="#gallery">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+                <span>ภาพกิจกรรม</span>
+              </a>
+              <a href="http://narinukun.ac.th/news_2355_1" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 5V5L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+                <span>ประกาศโรงเรียน</span>
+              </a>
+              <a href="http://narinukun.ac.th/oit_2568" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <span>ITA คุณธรรมและความโปร่งใส</span>
+              </a>
+            </div>
+          </div>
+
+          <a class="nav-pill" href="http://narinukun.ac.th/complain" target="_blank" rel="noopener">ติดต่อเรา</a>
+          <a class="nav-pill" href="#systems">หน่วยงานภายใน</a>
+        </div>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-btn"
+            aria-label="สลับโหมดสีสว่างและมืด"
+            title="สลับโหมดสี"
+          >
+            🌙
+          </button>
+
+          <div class="nav-dd nav-dd-right">
+            <button
+              type="button"
+              class="cta-pill nav-dd-btn"
+              aria-expanded="false"
+            >
+              <svg class="grid-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+              <span>ระบบบริการ</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dd-menu" role="menu">
+              <a href="http://nip.narinukun.ac.th/" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                <span>โปรแกรม NIP</span>
+              </a>
+              <a href="http://narinukun.ac.th/documentschool" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></span>
+                <span>ดาวน์โหลดเอกสาร</span>
+              </a>
+              <a href="http://narinukun.ac.th/download-edocument" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+                <span>เอกสารภายใน</span>
+              </a>
+              <a href="http://narinukun.ac.th/complain" target="_blank" rel="noopener">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span>รับเรื่องร้องเรียน</span>
+              </a>
+              <a href="#admin" class="dd-admin-link">
+                <span class="dd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                <span id="nav-login-btn">เข้าสู่ระบบ</span>
+              </a>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="icon-btn menu-btn"
+            id="menu-btn"
+            aria-label="เปิดเมนูนำทาง"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero-full" id="top">
+      <div class="hero-bg-wrap" aria-hidden="true">
+        <div class="hero-bg hero-bg-slide active" data-slide="0"></div>
+        <div class="hero-bg hero-bg-slide slide-2" data-slide="1"></div>
+      </div>
+      <div class="hero-inner wrap">
+        <div class="hero-content">
+          <span class="chip hero-chip" id="hero-chip"
+            >ยินดีต้อนรับ · อำเภอเมือง จังหวัดอุบลราชธานี</span
+          >
+          <h1 id="hero-title">โรงเรียนนารีนุกูล</h1>
+          <p class="hero-en" id="hero-en">NARINUKUN SCHOOL</p>
+          <p class="hero-motto" id="hero-desc">
+            &ldquo;เรียนดี มีวินัย ใฝ่คุณธรรม นำเทคโนโลยี&rdquo;
+          </p>
+          <div class="hero-stats" id="stats-grid">
+            <div class="stat">
+              <span class="stat-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <b>2,400+</b><span>นักเรียนทั้งหมด</span>
+            </div>
+            <div class="stat">
+              <span class="stat-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </span>
+              <b>120</b><span>ครูและบุคลากร</span>
+            </div>
+            <div class="stat">
+              <span class="stat-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <b>6</b><span>ระดับชั้น ม.1–ม.6</span>
+            </div>
+            <div class="stat">
+              <span class="stat-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+              </span>
+              <b>80+</b><span>ปีแห่งการศึกษา</span>
+            </div>
+          </div>
+          <div class="btns hero-btns">
+            <a class="btn p" href="#news">ดูข่าวล่าสุด</a
+            ><a class="btn g" href="#gallery">ภาพกิจกรรม</a>
+          </div>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#services" aria-label="เลื่อนลงไปยังเนื้อหา">
+        <span>เลื่อนลง</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <main class="wrap">
+
+      <section class="identity-grid" id="services" aria-label="เอกลักษณ์ อัตลักษณ์ และค่านิยม">
+        <article class="id-card id-navy">
+          <div class="id-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <h3>เอกลักษณ์</h3>
+          <p>&ldquo;สามารถแก้ไขข้อความได้ตามข้อมูลโรงเรียน&rdquo;</p>
+        </article>
+
+        <article class="id-card id-pink">
+          <div class="id-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          </div>
+          <h3>อัตลักษณ์</h3>
+          <p>&ldquo;ยิ้มไหว้ ทักทาย แต่งกายดี&rdquo;</p>
+        </article>
+
+        <article class="id-card id-gold">
+          <div class="id-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>ค่านิยม</h3>
+          <p>&ldquo;กรมท่า – ชมพู คู่คุณธรรม&rdquo;</p>
+        </article>
+      </section>
+
+      <section class="banner" id="banner" aria-label="ป้ายข่าวประชาสัมพันธ์">
+        <button
+          type="button"
+          class="sec-admin-btn banner-edit-btn"
+          id="banner-edit-btn"
+          hidden
+        >
+          แก้ไขป้ายประชาสัมพันธ์
+        </button>
+        <div class="bn-track">
+          <div class="slide" style="--g1: #1f3a6e; --g2: #e8689b">
+            <img src="images/banner/1.jpg" alt="" onerror="this.remove()" />
+            <div class="cap">
+              <div>
+                <span class="chip2">ประกาศ</span
+                ><span class="chip2 d">14 ม.ค. 65</span>
+              </div>
+              <h3>
+                การจัดการเรียนการสอน ภาคเรียนที่ 2 ปีการศึกษา 2564 (ครั้งที่ 5)
+              </h3>
+              <p>ติดตามแนวทางการเรียนการสอนล่าสุดของโรงเรียน</p>
+            </div>
+          </div>
+          <div class="slide" style="--g1: #0f2347; --g2: #3f6bc4">
+            <img src="images/banner/2.jpg" alt="" onerror="this.remove()" />
+            <div class="cap">
+              <div>
+                <span class="chip2">นัดหมาย</span
+                ><span class="chip2 d">29 ธ.ค. 64</span>
+              </div>
+              <h3>กำหนดการประชุมผู้ปกครอง ชั้นมัธยมศึกษาปีที่ 1–6</h3>
+              <p>ภาคเรียนที่ 2 ปีการศึกษา 2564</p>
+            </div>
+          </div>
+          <div class="slide" style="--g1: #2a4a8a; --g2: #b44a8f">
+            <img src="images/banner/3.jpg" alt="" onerror="this.remove()" />
+            <div class="cap">
+              <div>
+                <span class="chip2">เปิดเรียน</span
+                ><span class="chip2 d">12 พ.ย. 64</span>
+              </div>
+              <h3>การเปิดเรียนรูปแบบปกติ (On-site)</h3>
+              <p>ภาคเรียนที่ 2 ปีการศึกษา 2564</p>
+            </div>
+          </div>
+          <div class="slide" style="--g1: #3a2d7a; --g2: #e8689b">
+            <img src="images/banner/4.jpg" alt="" onerror="this.remove()" />
+            <div class="cap">
+              <div>
+                <span class="chip2">ปฏิทินวิชาการ</span
+                ><span class="chip2 d">11 ต.ค. 64</span>
+              </div>
+              <h3>ประกาศแจ้งผู้ปกครอง กำหนดการปฏิทินวิชาการ</h3>
+              <p>ดูกำหนดการสำคัญตลอดปีการศึกษา</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="bn-btn prev" aria-label="ก่อนหน้า">
+          ‹
+        </button>
+        <button type="button" class="bn-btn next" aria-label="ถัดไป">›</button>
+        <div class="dots">
+          <button type="button" class="dot on" aria-label="สไลด์ที่ 1"></button
+          ><button type="button" class="dot" aria-label="สไลด์ที่ 2"></button
+          ><button type="button" class="dot" aria-label="สไลด์ที่ 3"></button
+          ><button type="button" class="dot" aria-label="สไลด์ที่ 4"></button>
+        </div>
+      </section>
+
+      <section id="staff">
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+          <symbol id="sil" viewBox="0 0 100 125">
+            <circle cx="50" cy="46" r="19" />
+            <path d="M12 125C12 92 29 78 50 78s38 14 38 47z" />
+          </symbol>
+        </svg>
+        <div class="sthead">
+          <h2>คณะผู้บริหาร</h2>
+          <p>โรงเรียนตัวอย่างวิทยา</p>
+          <div class="pills">
+            <button type="button" class="pill on" data-filter="all">
+              ทั้งหมด</button
+            ><button type="button" class="pill" data-filter="director">
+              ผู้อำนวยการ</button
+            ><button type="button" class="pill" data-filter="deputy">
+              รองผู้อำนวยการ
+            </button>
+          </div>
+          <small id="count">แสดง 4 รายการ</small>
+        </div>
+        <div class="sttop">
+          <article
+            class="pcard top"
+            data-role="director"
+            style="--tint: rgba(110, 150, 230, 0.42)"
+          >
+            <div class="photo">
+              <svg class="sil" viewBox="0 0 100 125"><use href="#sil" /></svg
+              ><img
+                src="images/mm1.jpg"
+                alt="นายสมชาย ใจดี"
+                onerror="this.remove()"
+              />
+            </div>
+            <div class="info">
+              <b>นายสมชาย ใจดี</b><span>ผู้อำนวยการโรงเรียนตัวอย่างวิทยา</span>
+            </div>
+          </article>
+        </div>
+        <div class="strow">
+          <article
+            class="pcard"
+            data-role="deputy"
+            style="--tint: rgba(240, 125, 140, 0.32)"
+          >
+            <div class="photo">
+              <svg class="sil" viewBox="0 0 100 125"><use href="#sil" /></svg
+              ><img
+                src="images/staff/deputy1.jpg"
+                alt="นางวิไล รักเรียน"
+                onerror="this.remove()"
+              />
+            </div>
+            <div class="info">
+              <b>นางวิไล รักเรียน</b
+              ><span>รองผู้อำนวยการกลุ่มบริหารวิชาการ</span>
+            </div>
+          </article>
+          <article
+            class="pcard"
+            data-role="deputy"
+            style="--tint: rgba(240, 125, 140, 0.32)"
+          >
+            <div class="photo">
+              <svg class="sil" viewBox="0 0 100 125"><use href="#sil" /></svg
+              ><img
+                src="images/staff/deputy2.jpg"
+                alt="นายสุเทพ มั่นคง"
+                onerror="this.remove()"
+              />
+            </div>
+            <div class="info">
+              <b>นายสุเทพ มั่นคง</b
+              ><span>รองผู้อำนวยการกลุ่มบริหารงานบุคคล</span>
+            </div>
+          </article>
+          <article
+            class="pcard"
+            data-role="deputy"
+            style="--tint: rgba(240, 125, 140, 0.32)"
+          >
+            <div class="photo">
+              <svg class="sil" viewBox="0 0 100 125"><use href="#sil" /></svg
+              ><img
+                src="images/staff/deputy3.jpg"
+                alt="นางปราณี สุขสม"
+                onerror="this.remove()"
+              />
+            </div>
+            <div class="info">
+              <b>นางปราณี สุขสม</b
+              ><span>รองผู้อำนวยการกลุ่มบริหารกิจการนักเรียน</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="layout" style="margin-top: 8px">
+        <div class="mainc">
+          <section id="news">
+            <h2 class="sec">
+              ข่าวประชาสัมพันธ์
+              <a
+                href="http://narinukun.ac.th/news_2355_1"
+                target="_blank"
+                rel="noopener"
+                >ดูทั้งหมด →</a
+              >
+            </h2>
+            <div class="news">
+              <a class="item" href="#"
+                ><div class="date"><b>14</b><span>ม.ค. 65</span></div>
+                <p>
+                  <span class="tag">ใหม่</span>ประกาศ การจัดการเรียนการสอน
+                  ภาคเรียนที่ 2 ปีการศึกษา 2564 ครั้งที่ 5
+                </p></a
+              >
+              <a class="item" href="#"
+                ><div class="date"><b>29</b><span>ธ.ค. 64</span></div>
+                <p>
+                  กำหนดการประชุมผู้ปกครอง ชั้นมัธยมศึกษาปีที่ 1–6 ภาคเรียนที่ 2
+                </p></a
+              >
+              <a class="item" href="#"
+                ><div class="date"><b>29</b><span>พ.ย. 64</span></div>
+                <p>
+                  ประกาศเรื่อง การเปิดเรียนภาคเรียนที่ 2 ปีการศึกษา 2564
+                  (ครั้งที่ 3)
+                </p></a
+              >
+              <a class="item" href="#"
+                ><div class="date"><b>20</b><span>พ.ย. 64</span></div>
+                <p>
+                  ประกาศเรื่อง การเปิดเรียนภาคเรียนที่ 2 ปีการศึกษา 2564
+                  (ครั้งที่ 2)
+                </p></a
+              >
+              <a class="item" href="#"
+                ><div class="date"><b>12</b><span>พ.ย. 64</span></div>
+                <p>ประกาศเรื่อง การเปิดเรียนรูปแบบปกติ (On-site)</p></a
+              >
+              <a class="item" href="#"
+                ><div class="date"><b>04</b><span>พ.ย. 64</span></div>
+                <p>
+                  ขอความอนุเคราะห์ผู้ปกครองกรอกข้อมูลการเปิดเรียน On-site
+                  ผ่านระบบออนไลน์
+                </p></a
+              >
+              <a class="item" href="#"
+                ><div class="date"><b>11</b><span>ต.ค. 64</span></div>
+                <p>ประกาศแจ้งผู้ปกครอง กำหนดการปฏิทินวิชาการ</p></a
+              >
+              <a class="item" href="#"
+                ><div class="date"><b>09</b><span>ต.ค. 64</span></div>
+                <p>ประกาศแต่งตั้งคณะกรรมการบริหารโรงเรียน</p></a
+              >
+            </div>
+          </section>
+          <section class="sysbox" id="systems">
+            <h3>หน่วยงานภายใน</h3>
+            <div class="sysgrid">
+              <a
+                class="sys"
+                href="https://sgs.bopp-obec.info/sgss/Security/SignIn.aspx"
+                target="_blank"
+                rel="noopener"
+                ><i>📘</i
+                ><span><b>SGS</b><small>SECONDARY GRADING SYSTEM</small></span
+                ><em>›</em></a
+              >
+              <a
+                class="sys"
+                href="http://nip.narinukun.ac.th/"
+                target="_blank"
+                rel="noopener"
+                ><i>⚙️</i
+                ><span
+                  ><b>โปรแกรม NIP</b><small>ระบบสารสนเทศโรงเรียน</small></span
+                ><em>›</em></a
+              >
+              <a
+                class="sys"
+                href="https://contentcenter.obec.go.th/"
+                target="_blank"
+                rel="noopener"
+                ><i>📚</i
+                ><span
+                  ><b>OBEC CENTER</b><small>คลังสื่อและเนื้อหา สพฐ.</small></span
+                ><em>›</em></a
+              >
+              <a
+                class="sys"
+                href="http://narinukun.ac.th/download-edocument"
+                target="_blank"
+                rel="noopener"
+                ><i>🔒</i
+                ><span
+                  ><b>เอกสารภายใน</b><small>ระบบดาวน์โหลดเอกสารภายใน</small></span
+                ><em>›</em></a
+              >
+              <a
+                class="sys"
+                href="http://narinukun.ac.th/oit_2568"
+                target="_blank"
+                rel="noopener"
+                ><i>✅</i
+                ><span
+                  ><b>ITA</b><small>คุณธรรมและความโปร่งใส</small></span
+                ><em>›</em></a
+              >
+              <a
+                class="sys"
+                href="http://narinukun.ac.th/workteacher"
+                target="_blank"
+                rel="noopener"
+                ><i>👩🏻‍🏫</i
+                ><span
+                  ><b>ผลงานอาจารย์</b><small>เผยแพร่ผลงานครูและบุคลากร</small></span
+                ><em>›</em></a
+              >
+              <a
+                class="sys"
+                href="http://narinukun.ac.th/workstudent"
+                target="_blank"
+                rel="noopener"
+                ><i>⭐</i
+                ><span
+                  ><b>ผลงานนักเรียน</b
+                  ><small>รวบรวมผลงานและรางวัลของนักเรียน</small></span
+                ><em>›</em></a
+              >
+            </div>
+          </section>
+        </div>
+
+        <aside class="side" style="margin-top: 44px">
+          <div class="smenu" role="navigation" aria-label="ข้อมูลพื้นฐาน">
+            <h3>ข้อมูลพื้นฐาน</h3>
+            <ul>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/datashow_24961"
+                  target="_blank"
+                  rel="noopener"
+                  >ประวัติโรงเรียน</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/datashow_24962"
+                  target="_blank"
+                  rel="noopener"
+                  >สัญลักษณ์โรงเรียน</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/datashow_24963"
+                  target="_blank"
+                  rel="noopener"
+                  >วิสัยทัศน์/พันธกิจ/เป้าประสงค์</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/executives"
+                  target="_blank"
+                  rel="noopener"
+                  >คณะผู้บริหารโรงเรียน</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/school-board"
+                  target="_blank"
+                  rel="noopener"
+                  >คณะกรรมการสถานศึกษาขั้นพื้นฐาน</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_3114"
+                  target="_blank"
+                  rel="noopener"
+                  >สมาคมผู้ปกครองและครู</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_3113"
+                  target="_blank"
+                  rel="noopener"
+                  >มูลนิธิช่วยเหลือนักเรียน</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://nn-association.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >นารีนุกูลสมาคม</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/datashow_24972"
+                  target="_blank"
+                  rel="noopener"
+                  >ข้อมูลครู</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/datashow_42008"
+                  target="_blank"
+                  rel="noopener"
+                  >ข้อมูลนักเรียน</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/datashow_27266"
+                  target="_blank"
+                  rel="noopener"
+                  >ข้อมูลอาคารสถานที่</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/datashow_77634"
+                  target="_blank"
+                  rel="noopener"
+                  >อำนาจหน้าที่</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/datashow_77640"
+                  target="_blank"
+                  rel="noopener"
+                  >โครงสร้าง</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/oit_2568"
+                  target="_blank"
+                  rel="noopener"
+                  >ITA คุณธรรมและความโปร่งใส</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://www.facebook.com/narinukun"
+                  target="_blank"
+                  rel="noopener"
+                  >Facebook โรงเรียน</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="smenu" role="navigation" aria-label="ทำเนียบบุคลากร">
+            <h3>ทำเนียบบุคลากร</h3>
+            <h4>ฝ่ายบริหารและงานสนับสนุน</h4>
+            <ul>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_1"
+                  target="_blank"
+                  rel="noopener"
+                  >คณะผู้บริหาร</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_3809"
+                  target="_blank"
+                  rel="noopener"
+                  >งานห้องเรียนพิเศษ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_3123"
+                  target="_blank"
+                  rel="noopener"
+                  >พนักงานราชการ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_2914"
+                  target="_blank"
+                  rel="noopener"
+                  >งานแนะแนว</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_3117"
+                  target="_blank"
+                  rel="noopener"
+                  >งาน IS</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_3099"
+                  target="_blank"
+                  rel="noopener"
+                  >เจ้าหน้าที่สนับสนุน</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_5125"
+                  target="_blank"
+                  rel="noopener"
+                  >งานโปรแกรมนานาชาติ</a
+                >
+              </li>
+            </ul>
+            <h4>กลุ่มสาระการเรียนรู้</h4>
+            <ul>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_2"
+                  target="_blank"
+                  rel="noopener"
+                  >ภาษาไทย</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_3"
+                  target="_blank"
+                  rel="noopener"
+                  >คณิตศาสตร์</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_4"
+                  target="_blank"
+                  rel="noopener"
+                  >วิทยาศาสตร์และเทคโนโลยี</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_5"
+                  target="_blank"
+                  rel="noopener"
+                  >สังคมศึกษา ฯ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_6"
+                  target="_blank"
+                  rel="noopener"
+                  >สุขศึกษาและพลศึกษา</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_7"
+                  target="_blank"
+                  rel="noopener"
+                  >ศิลปะ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_8"
+                  target="_blank"
+                  rel="noopener"
+                  >การงานอาชีพ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="http://narinukun.ac.th/person_9"
+                  target="_blank"
+                  rel="noopener"
+                  >ภาษาต่างประเทศ</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="panel" id="admin">
+            <h3>สำหรับผู้ดูแลระบบ</h3>
+            <div id="admin-login-view">
+              <p>เข้าสู่ระบบเพื่อจัดการเนื้อหาเว็บไซต์</p>
+              <input
+                id="u"
+                type="text"
+                placeholder="ชื่อผู้ใช้"
+                autocomplete="username"
+              />
+              <input
+                id="p"
+                type="password"
+                placeholder="รหัสผ่าน"
+                autocomplete="current-password"
+              />
+              <button type="button" id="go">เข้าสู่ระบบ</button>
+              <div id="msg"></div>
+              <a class="f" href="#" id="forgot-link">ลืมรหัสผ่าน?</a>
+            </div>
+            <div id="admin-logged-view" hidden>
+              <p class="admin-welcome">
+                ยินดีต้อนรับ <b id="admin-user-label">admin</b>
+              </p>
+              <div class="admin-quick-btns">
+                <button type="button" id="open-admin-panel">
+                  เปิดหน้าจัดการเว็บไซต์
+                </button>
+                <button type="button" class="secondary" id="open-banner-tab">
+                  จัดการป้ายประชาสัมพันธ์
+                </button>
+                <button type="button" class="secondary" id="open-cal-tab">
+                  จัดการปฏิทินวิชาการ
+                </button>
+                <button type="button" class="secondary" id="open-news-tab">
+                  จัดการข่าวประชาสัมพันธ์
+                </button>
+                <button type="button" class="danger-outline" id="logout-btn">
+                  ออกจากระบบ
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="calendar">
+        <h2 class="sec">
+          <span>ปฏิทินวิชาการ <span class="subt" id="cal-year-label">ปีการศึกษา 2569</span></span>
+          <button type="button" class="sec-admin-btn" id="cal-add-btn" hidden>
+            + เพิ่ม/แก้ไขกิจกรรม
+          </button>
+        </h2>
+        <div class="cal">
+          <div class="cal-bar">
+            <div class="cal-nav">
+              <button
+                type="button"
+                id="cal-prev"
+                class="cal-btn"
+                aria-label="เดือนก่อนหน้า"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                id="cal-next"
+                class="cal-btn"
+                aria-label="เดือนถัดไป"
+              >
+                ›
+              </button>
+              <div class="cal-title">
+                <b id="cal-month">พฤศจิกายน 2569</b
+                ><small id="cal-now">วันปัจจุบัน: 4 พฤศจิกายน 2569</small>
+              </div>
+            </div>
+            <div class="cal-tools">
+              <button type="button" id="cal-today" class="cal-today">
+                วันนี้
+              </button>
+              <input
+                id="cal-q"
+                type="search"
+                placeholder="ค้นหากิจกรรม หรือผู้รับผิดชอบ..."
+                aria-label="ค้นหากิจกรรม"
+              />
+            </div>
+          </div>
+          <div class="cal-head">
+            <span class="s0">อา.</span><span>จ.</span><span>อ.</span
+            ><span>พ.</span><span>พฤ.</span><span>ศ.</span
+            ><span class="s6">ส.</span>
+          </div>
+          <div class="cal-grid" id="cal-grid">
+            <button class="day d0" type="button" data-d="2026-11-01">
+              <span class="num">1</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d1" type="button" data-d="2026-11-02">
+              <span class="num">2</span
+              ><span class="evs"
+                ><span class="ev academic">ปิดภาคเรียนที่ 1/2569</span></span
+              ><span class="dts"><i class="academic"></i></span></button
+            ><button class="day d2" type="button" data-d="2026-11-03">
+              <span class="num">3</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d3 today" type="button" data-d="2026-11-04">
+              <span class="num">4<i class="nowb">วันนี้</i></span
+              ><span class="evs"></span><span class="dts"></span></button
+            ><button class="day d4" type="button" data-d="2026-11-05">
+              <span class="num">5</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d5" type="button" data-d="2026-11-06">
+              <span class="num">6</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d6" type="button" data-d="2026-11-07">
+              <span class="num">7</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d0" type="button" data-d="2026-11-08">
+              <span class="num">8</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d1" type="button" data-d="2026-11-09">
+              <span class="num">9</span
+              ><span class="evs"
+                ><span class="ev academic">เปิดภาคเรียนที่ 2/2569</span></span
+              ><span class="dts"><i class="academic"></i></span></button
+            ><button class="day d2" type="button" data-d="2026-11-10">
+              <span class="num">10</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d3" type="button" data-d="2026-11-11">
+              <span class="num">11</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d4" type="button" data-d="2026-11-12">
+              <span class="num">12</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d5" type="button" data-d="2026-11-13">
+              <span class="num">13</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d6" type="button" data-d="2026-11-14">
+              <span class="num">14</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d0" type="button" data-d="2026-11-15">
+              <span class="num">15</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d1" type="button" data-d="2026-11-16">
+              <span class="num">16</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d2" type="button" data-d="2026-11-17">
+              <span class="num">17</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d3" type="button" data-d="2026-11-18">
+              <span class="num">18</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d4" type="button" data-d="2026-11-19">
+              <span class="num">19</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d5" type="button" data-d="2026-11-20">
+              <span class="num">20</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d6" type="button" data-d="2026-11-21">
+              <span class="num">21</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d0" type="button" data-d="2026-11-22">
+              <span class="num">22</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d1" type="button" data-d="2026-11-23">
+              <span class="num">23</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d2" type="button" data-d="2026-11-24">
+              <span class="num">24</span
+              ><span class="evs"
+                ><span class="ev activity">กิจกรรมวันลอยกระทง</span></span
+              ><span class="dts"><i class="activity"></i></span></button
+            ><button class="day d3" type="button" data-d="2026-11-25">
+              <span class="num">25</span
+              ><span class="evs"
+                ><span class="ev meeting">ประชุมผู้ปกครองนักเรียน</span></span
+              ><span class="dts"><i class="meeting"></i></span></button
+            ><button class="day d4" type="button" data-d="2026-11-26">
+              <span class="num">26</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d5" type="button" data-d="2026-11-27">
+              <span class="num">27</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d6" type="button" data-d="2026-11-28">
+              <span class="num">28</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d0" type="button" data-d="2026-11-29">
+              <span class="num">29</span><span class="evs"></span
+              ><span class="dts"></span></button
+            ><button class="day d1" type="button" data-d="2026-11-30">
+              <span class="num">30</span><span class="evs"></span
+              ><span class="dts"></span>
+            </button>
+            <div class="day blank"></div>
+            <div class="day blank"></div>
+            <div class="day blank"></div>
+            <div class="day blank"></div>
+            <div class="day blank"></div>
+          </div>
+          <div class="cal-foot">
+            <div class="cal-legend">
+              <span class="ev holiday">วันหยุด</span
+              ><span class="ev academic">วิชาการ</span
+              ><span class="ev exam">สอบ</span
+              ><span class="ev activity">กิจกรรม</span
+              ><span class="ev special">งานพิเศษ</span
+              ><span class="ev meeting">ประชุม</span>
+            </div>
+            <small id="cal-count">แสดง 4 รายการในเดือนนี้</small>
+          </div>
+        </div>
+        <div class="cal-modal" id="cal-modal" hidden>
+          <div
+            class="cal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cal-mt"
+          >
+            <button type="button" class="cal-x" id="cal-close" aria-label="ปิด">
+              ×
+            </button>
+            <h3 id="cal-mt"></h3>
+            <div id="cal-mb"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <h2 class="sec">
+          ภาพกิจกรรม
+          <a
+            href="http://narinukun.ac.th/gallery"
+            target="_blank"
+            rel="noopener"
+            >ดูทั้งหมด →</a
+          >
+        </h2>
+        <div class="bento">
+          <a
+            class="gcard"
+            href="http://narinukun.ac.th/gallery-detail_52280"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="images/gallery/1.jpg" alt="" onerror="this.remove()" />
+            <div class="gmeta">
+              <span class="gchip">21 ต.ค. 69</span>
+              <span class="gcnt">50 รูป</span>
+            </div>
+            <b>กิจกรรม Symposium แลกเปลี่ยนเรียนรู้ (PLC) กับผู้เชี่ยวชาญภายนอก</b>
+          </a>
+          <a
+            class="gcard"
+            href="http://narinukun.ac.th/gallery-detail_52279"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="images/gallery/2.jpg" alt="" onerror="this.remove()" />
+            <div class="gmeta">
+              <span class="gchip">22 ต.ค. 69</span>
+              <span class="gcnt">45 รูป</span>
+            </div>
+            <b>พิธีวางพวงมาลาถวายราชสักการะ ร.5</b>
+          </a>
+          <a
+            class="gcard"
+            href="http://narinukun.ac.th/gallery-detail_52273"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="images/gallery/3.jpg" alt="" onerror="this.remove()" />
+            <div class="gmeta">
+              <span class="gchip">28 ส.ค. 69</span>
+              <span class="gcnt">25 รูป</span>
+            </div>
+            <b>อบรมความปลอดภัยในการใช้รถใช้ถนน ม.5</b>
+          </a>
+          <a
+            class="gcard"
+            href="http://narinukun.ac.th/gallery-detail_52263"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="images/gallery/4.jpg" alt="" onerror="this.remove()" />
+            <div class="gmeta">
+              <span class="gchip">27 ก.ค. 69</span>
+              <span class="gcnt">55 รูป</span>
+            </div>
+            <b>พิธีลงนามถวายพระพร วันเฉลิมพระชนมพรรษา</b>
+          </a>
+          <a
+            class="gcard"
+            href="http://narinukun.ac.th/gallery-detail_52258"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="images/gallery/5.jpg" alt="" onerror="this.remove()" />
+            <div class="gmeta">
+              <span class="gchip">2569</span>
+              <span class="gcnt">19 รูป</span>
+            </div>
+            <b>กิจกรรมวันสุนทรภู่และวันภาษาไทยแห่งชาติ</b>
+          </a>
+          <a
+            class="gcard"
+            href="http://narinukun.ac.th/gallery-detail_52250"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="images/gallery/6.jpg" alt="" onerror="this.remove()" />
+            <div class="gmeta">
+              <span class="gchip">2 มิ.ย. 69</span>
+              <span class="gcnt">41 รูป</span>
+            </div>
+            <b>พิธีถวายพระพร สมเด็จพระนางเจ้าสุทิดาฯ</b>
+          </a>
+          <a
+            class="gcard"
+            href="http://narinukun.ac.th/gallery-detail_52246"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="images/gallery/7.jpg" alt="" onerror="this.remove()" />
+            <div class="gmeta">
+              <span class="gchip">8 พ.ค. 69</span>
+              <span class="gcnt">25 รูป</span>
+            </div>
+            <b>ปฐมนิเทศนักเรียน ม.4 ปีการศึกษา 2569</b>
+          </a>
+          <a
+            class="gcard"
+            href="http://narinukun.ac.th/gallery-detail_52245"
+            target="_blank"
+            rel="noopener"
+          >
+            <img src="images/gallery/8.jpg" alt="" onerror="this.remove()" />
+            <div class="gmeta">
+              <span class="gchip">7 พ.ค. 69</span>
+              <span class="gcnt">25 รูป</span>
+            </div>
+            <b>ปฐมนิเทศนักเรียน ม.1 ปีการศึกษา 2569</b>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span id="footer-left">© 2026 โรงเรียนตัวอย่างวิทยา · อ.เมือง จ.อุบลราชธานี</span
+        ><span id="footer-right">โทร. 045-000-000 · info@example.ac.th</span>
+      </div>
+    </footer>
+
+    <!-- ===== Admin Dashboard Modal (หน้าต่างจัดการเว็บไซต์) ===== -->
+    <div class="admin-modal" id="admin-modal" hidden>
+      <div
+        class="admin-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="admin-modal-title"
+      >
+        <div class="admin-head">
+          <div>
+            <h2 id="admin-modal-title">จัดการข้อมูลเว็บไซต์</h2>
+            <small>บันทึกข้อมูลอัตโนมัติในเบราว์เซอร์ (LocalStorage)</small>
+          </div>
+          <button
+            type="button"
+            class="cal-x"
+            id="admin-close"
+            aria-label="ปิดหน้าจัดการ"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button
+            type="button"
+            class="atab on"
+            data-tab="general"
+            role="tab"
+            aria-selected="true"
+          >
+            ข้อมูลทั่วไป / สถิติ
+          </button>
+          <button
+            type="button"
+            class="atab"
+            data-tab="banners"
+            role="tab"
+            aria-selected="false"
+          >
+            ป้ายประชาสัมพันธ์
+          </button>
+          <button
+            type="button"
+            class="atab"
+            data-tab="news"
+            role="tab"
+            aria-selected="false"
+          >
+            ข่าวประชาสัมพันธ์
+          </button>
+          <button
+            type="button"
+            class="atab"
+            data-tab="staff"
+            role="tab"
+            aria-selected="false"
+          >
+            คณะผู้บริหาร
+          </button>
+          <button
+            type="button"
+            class="atab"
+            data-tab="calendar"
+            role="tab"
+            aria-selected="false"
+          >
+            ปฏิทินวิชาการ
+          </button>
+          <button
+            type="button"
+            class="atab"
+            data-tab="account"
+            role="tab"
+            aria-selected="false"
+          >
+            บัญชี / ข้อมูล
+          </button>
+        </div>
+
+        <div class="admin-body">
+          <!-- Tab 1: General & Stats -->
+          <div class="apane on" data-pane="general">
+            <form id="form-general" class="aform">
+              <div class="afield">
+                <label for="ed-brand">ชื่อโรงเรียน</label>
+                <input id="ed-brand" type="text" required />
+              </div>
+              <div class="afield">
+                <label for="ed-chip">ข้อความต้อนรับด้านบน</label>
+                <input id="ed-chip" type="text" />
+              </div>
+              <div class="afield">
+                <label for="ed-title">หัวข้อหลัก (ขึ้นบรรทัดใหม่ได้)</label>
+                <textarea id="ed-title" rows="2"></textarea>
+              </div>
+              <div class="afield">
+                <label for="ed-desc">คำโปรยใต้หัวข้อ</label>
+                <textarea id="ed-desc" rows="2"></textarea>
+              </div>
+              <div class="afield">
+                <label for="ed-cal-year">ข้อความปีการศึกษา (ปฏิทิน)</label>
+                <input id="ed-cal-year" type="text" />
+              </div>
+              <div class="arow2">
+                <div class="afield">
+                  <label for="ed-footer-l">ส่วนท้าย (ซ้าย)</label>
+                  <input id="ed-footer-l" type="text" />
+                </div>
+                <div class="afield">
+                  <label for="ed-footer-r">ส่วนท้าย (ขวา / เบอร์โทร / อีเมล)</label>
+                  <input id="ed-footer-r" type="text" />
+                </div>
+              </div>
+              <h4 class="asub">ตัวเลขสถิติหน้าแรก</h4>
+              <div class="astats-edit" id="ed-stats-list"></div>
+              <div class="aactions">
+                <button type="submit" class="abtn p">บันทึกข้อมูลทั่วไป</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tab: Banners -->
+          <div class="apane" data-pane="banners">
+            <form id="form-banner" class="aform acard">
+              <h4 class="asub" id="banner-form-title">เพิ่มป้ายประชาสัมพันธ์</h4>
+              <input type="hidden" id="banner-edit-idx" value="-1" />
+              <div class="arow">
+                <div class="afield">
+                  <label for="bn-tag">ป้ายกำกับ (เช่น ประกาศ / นัดหมาย)</label>
+                  <input
+                    id="bn-tag"
+                    type="text"
+                    placeholder="เช่น ประกาศ"
+                  />
+                </div>
+                <div class="afield">
+                  <label for="bn-date">วันที่แสดงบนป้าย</label>
+                  <input
+                    id="bn-date"
+                    type="text"
+                    placeholder="เช่น 28 ธ.ค. 69"
+                  />
+                </div>
+              </div>
+              <div class="afield">
+                <label for="bn-title">หัวข้อป้ายประชาสัมพันธ์</label>
+                <input
+                  id="bn-title"
+                  type="text"
+                  placeholder="กรอกหัวข้อหลัก"
+                  required
+                />
+              </div>
+              <div class="afield">
+                <label for="bn-desc">คำอธิบายสั้นๆ</label>
+                <textarea
+                  id="bn-desc"
+                  rows="2"
+                  placeholder="รายละเอียดเพิ่มเติมใต้หัวข้อ"
+                ></textarea>
+              </div>
+              <div class="afield">
+                <label for="bn-url">ลิงก์เมื่อกดป้าย (URL หรือ #section) — เว้นว่างได้</label>
+                <input
+                  id="bn-url"
+                  type="text"
+                  placeholder="เช่น #news, #calendar หรือ https://narinukun.ac.th/..."
+                />
+                <label class="bn-check">
+                  <input id="bn-newtab" type="checkbox" />
+                  <span>เปิดในแท็บใหม่</span>
+                </label>
+              </div>
+              <div class="arow">
+                <div class="afield">
+                  <label for="bn-g1">สีพื้นหลังเริ่มต้น (ไล่เฉด)</label>
+                  <input id="bn-g1" type="color" value="#1f3a6e" />
+                </div>
+                <div class="afield">
+                  <label for="bn-g2">สีพื้นหลังปลายทาง (ไล่เฉด)</label>
+                  <input id="bn-g2" type="color" value="#e8689b" />
+                </div>
+              </div>
+              <div class="afield">
+                <label for="bn-img">ที่อยู่รูปภาพ (Path หรือ URL) — เว้นว่างได้</label>
+                <input
+                  id="bn-img"
+                  type="text"
+                  placeholder="เช่น images/banner/1.jpg หรืออัปโหลดด้านล่าง"
+                />
+              </div>
+              <div class="afield">
+                <label for="bn-file">อัปโหลดรูปภาพจากเครื่อง</label>
+                <div class="bn-upload-row">
+                  <input id="bn-file" type="file" accept="image/*" />
+                  <button
+                    type="button"
+                    class="abtn sm"
+                    id="bn-clear-img"
+                    hidden
+                  >
+                    ลบรูปภาพ
+                  </button>
+                </div>
+                <div class="bn-preview" id="bn-preview" hidden>
+                  <img id="bn-preview-img" src="" alt="ตัวอย่างรูปป้ายประชาสัมพันธ์" />
+                </div>
+                <small class="bn-hint"
+                  >แนะนำสัดส่วน 21:8 (แนวนอน) ระบบจะย่อขนาดภาพอัตโนมัติเพื่อให้บันทึกในเบราว์เซอร์ได้</small
+                >
+              </div>
+              <div class="aactions">
+                <button type="submit" class="abtn p" id="bn-save-btn">
+                  เพิ่มป้ายประชาสัมพันธ์
+                </button>
+                <button
+                  type="button"
+                  class="abtn"
+                  id="bn-cancel-btn"
+                  hidden
+                >
+                  ยกเลิกการแก้ไข
+                </button>
+              </div>
+            </form>
+            <div class="alist" id="admin-banner-list"></div>
+          </div>
+
+          <!-- Tab 2: News -->
+          <div class="apane" data-pane="news">
+            <form id="form-news" class="aform acard">
+              <h4 class="asub" id="news-form-title">เพิ่มข่าวประชาสัมพันธ์</h4>
+              <input type="hidden" id="news-edit-idx" value="-1" />
+              <div class="arow3">
+                <div class="afield">
+                  <label for="news-day">วันที่ (เช่น 14)</label>
+                  <input id="news-day" type="text" placeholder="14" required />
+                </div>
+                <div class="afield">
+                  <label for="news-month">เดือน/ปี (เช่น ม.ค. 69)</label>
+                  <input
+                    id="news-month"
+                    type="text"
+                    placeholder="ม.ค. 69"
+                    required
+                  />
+                </div>
+                <div class="afield">
+                  <label for="news-tag">ป้ายกำกับ (ไม่บังคับ)</label>
+                  <input id="news-tag" type="text" placeholder="เช่น ใหม่, ด่วน" />
+                </div>
+              </div>
+              <div class="afield">
+                <label for="news-text">หัวข้อข่าว</label>
+                <input
+                  id="news-text"
+                  type="text"
+                  placeholder="กรอกหัวข้อข่าวประชาสัมพันธ์"
+                  required
+                />
+              </div>
+              <div class="afield">
+                <label for="news-url">ลิงก์ข่าว (ไม่บังคับ)</label>
+                <input id="news-url" type="text" placeholder="#" />
+              </div>
+              <div class="aactions">
+                <button type="submit" class="abtn p" id="news-save-btn">
+                  เพิ่มข่าว
+                </button>
+                <button
+                  type="button"
+                  class="abtn"
+                  id="news-cancel-btn"
+                  hidden
+                >
+                  ยกเลิกการแก้ไข
+                </button>
+              </div>
+            </form>
+            <div class="alist" id="admin-news-list"></div>
+          </div>
+
+          <!-- Tab 3: Staff -->
+          <div class="apane" data-pane="staff">
+            <form id="form-staff" class="aform acard">
+              <h4 class="asub" id="staff-form-title">เพิ่มผู้บริหาร</h4>
+              <input type="hidden" id="staff-edit-idx" value="-1" />
+              <div class="arow2">
+                <div class="afield">
+                  <label for="staff-name">ชื่อ-นามสกุล</label>
+                  <input id="staff-name" type="text" required />
+                </div>
+                <div class="afield">
+                  <label for="staff-role">ประเภท</label>
+                  <select id="staff-role">
+                    <option value="director">ผู้อำนวยการ</option>
+                    <option value="deputy">รองผู้อำนวยการ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="arow2">
+                <div class="afield">
+                  <label for="staff-pos">ตำแหน่ง</label>
+                  <input id="staff-pos" type="text" required />
+                </div>
+                <div class="afield">
+                  <label for="staff-img">พาธรูปภาพ (ไม่บังคับ)</label>
+                  <input
+                    id="staff-img"
+                    type="text"
+                    placeholder="images/staff/director.jpg"
+                  />
+                </div>
+              </div>
+              <div class="aactions">
+                <button type="submit" class="abtn p" id="staff-save-btn">
+                  เพิ่มรายชื่อ
+                </button>
+                <button
+                  type="button"
+                  class="abtn"
+                  id="staff-cancel-btn"
+                  hidden
+                >
+                  ยกเลิกการแก้ไข
+                </button>
+              </div>
+            </form>
+            <div class="alist" id="admin-staff-list"></div>
+          </div>
+
+          <!-- Tab 4: Calendar -->
+          <div class="apane" data-pane="calendar">
+            <form id="form-cal" class="aform acard">
+              <h4 class="asub" id="cal-form-title">เพิ่มกิจกรรมในปฏิทินวิชาการ</h4>
+              <input type="hidden" id="cal-edit-idx" value="-1" />
+              <div class="arow3">
+                <div class="afield">
+                  <label for="ev-date">วันที่</label>
+                  <input id="ev-date" type="date" required />
+                </div>
+                <div class="afield">
+                  <label for="ev-type">ประเภทกิจกรรม</label>
+                  <select id="ev-type">
+                    <option value="academic">วิชาการ</option>
+                    <option value="holiday">วันหยุด</option>
+                    <option value="exam">สอบ</option>
+                    <option value="activity">กิจกรรม</option>
+                    <option value="special">งานพิเศษ</option>
+                    <option value="meeting">ประชุม</option>
+                  </select>
+                </div>
+                <div class="afield">
+                  <label for="ev-time">เวลา</label>
+                  <input
+                    id="ev-time"
+                    type="text"
+                    placeholder="เช่น 08:30 - 15:30"
+                  />
+                </div>
+              </div>
+              <div class="afield">
+                <label for="ev-title">ชื่อกิจกรรม</label>
+                <input
+                  id="ev-title"
+                  type="text"
+                  placeholder="กรอกชื่อกิจกรรม"
+                  required
+                />
+              </div>
+              <div class="afield">
+                <label for="ev-desc">รายละเอียด</label>
+                <textarea
+                  id="ev-desc"
+                  rows="2"
+                  placeholder="สถานที่ ผู้รับผิดชอบ หรือหมายเหตุ"
+                ></textarea>
+              </div>
+              <div class="aactions">
+                <button type="submit" class="abtn p" id="cal-save-btn">
+                  เพิ่มกิจกรรม
+                </button>
+                <button type="button" class="abtn" id="cal-cancel-btn" hidden>
+                  ยกเลิกการแก้ไข
+                </button>
+              </div>
+            </form>
+            <div class="afield" style="margin: 10px 0 8px">
+              <input
+                id="admin-cal-filter"
+                type="search"
+                placeholder="กรองรายการกิจกรรมในปฏิทิน..."
+              />
+            </div>
+            <div class="alist" id="admin-cal-list"></div>
+          </div>
+
+          <!-- Tab 5: Account & Backup -->
+          <div class="apane" data-pane="account">
+            <form id="form-pass" class="aform acard">
+              <h4 class="asub">เปลี่ยนรหัสผ่านผู้ดูแลระบบ</h4>
+              <div class="arow2">
+                <div class="afield">
+                  <label for="pw-old">รหัสผ่านเดิม</label>
+                  <input id="pw-old" type="password" required />
+                </div>
+                <div class="afield">
+                  <label for="pw-new">รหัสผ่านใหม่</label>
+                  <input id="pw-new" type="password" minlength="4" required />
+                </div>
+              </div>
+              <div class="aactions">
+                <button type="submit" class="abtn p">บันทึกรหัสผ่านใหม่</button>
+              </div>
+            </form>
+
+            <div class="acard">
+              <h4 class="asub">สำรองและคืนค่าข้อมูล</h4>
+              <p class="anote">
+                ข้อมูลทั้งหมดที่แก้ไขจะถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้
+                คุณสามารถส่งออกเป็นไฟล์ JSON เพื่อสำรองข้อมูลหรือนำไปใช้ต่อได้
+              </p>
+              <div class="aactions">
+                <button type="button" class="abtn" id="btn-export">
+                  ส่งออกข้อมูล (JSON)
+                </button>
+                <label class="abtn file-btn">
+                  นำเข้าข้อมูล (JSON)
+                  <input id="btn-import" type="file" accept="application/json" hidden />
+                </label>
+                <button type="button" class="abtn danger" id="btn-reset">
+                  รีเซ็ตเป็นค่าเริ่มต้น
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <button
+      type="button"
+      class="to-top"
+      id="to-top"
+      aria-label="กลับไปด้านบนสุด"
+      hidden
+    >
+      ↑
+    </button>
+    <script src="script.js?v=18"></script>
+  </body>
+</html>
