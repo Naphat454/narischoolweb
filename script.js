@@ -41,49 +41,48 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
     banners: [
       {
-        tag: "ประกาศ",
-        date: "14 ม.ค. 65",
-        title:
-          "การจัดการเรียนการสอน ภาคเรียนที่ 2 ปีการศึกษา 2564 (ครั้งที่ 5)",
-        desc: "ติดตามแนวทางการเรียนการสอนล่าสุดของโรงเรียน",
+        tag: "ระบบแจ้งปัญหาการใช้งานการศึกษาทางไกลและ ICT",
+        date: "",
+        title: "ระบบแจ้งปัญหาการใช้งาน งานการศึกษาทางไกลและ ICT",
+        desc: "Projector / TV / ระบบอินเทอร์เน็ต แจ้งซ่อมผ่านระบบออนไลน์ได้ทันที",
+        g1: "#0f1c33",
+        g2: "#1f3a6e",
+        img: "images/ict1.jpg",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSc7oarv33MNeTkChM7E2Qe4cJqOPTQwMstwVgJPcZUiPRel-w/viewform",
+        newTab: true,
+      },
+      {
+        tag: "ประกาศผลสอบ MATH TEST 2026",
+        date: "",
+        title: "ประกาศผลสอบ Narinukun Math Test 2026",
+        desc: "ตรวจสอบผลการสอบได้ที่นี่",
         g1: "#1f3a6e",
         g2: "#e8689b",
-        img: "images/banner/1.jpg",
-        url: "#news",
-        newTab: false,
+        img: "images/math1.jpg",
+        url: "https://drive.google.com/drive/folders/1f51RmJSN-k6ONPZhxH8SARXjA5Pvn8yA",
+        newTab: true,
       },
       {
-        tag: "นัดหมาย",
-        date: "29 ธ.ค. 64",
-        title: "กำหนดการประชุมผู้ปกครอง ชั้นมัธยมศึกษาปีที่ 1–6",
-        desc: "ภาคเรียนที่ 2 ปีการศึกษา 2564",
-        g1: "#0f2347",
-        g2: "#3f6bc4",
-        img: "images/banner/2.jpg",
-        url: "#news",
-        newTab: false,
-      },
-      {
-        tag: "เปิดเรียน",
-        date: "12 พ.ย. 64",
-        title: "การเปิดเรียนรูปแบบปกติ (On-site)",
-        desc: "ภาคเรียนที่ 2 ปีการศึกษา 2564",
-        g1: "#2a4a8a",
-        g2: "#b44a8f",
-        img: "images/banner/3.jpg",
-        url: "#calendar",
-        newTab: false,
-      },
-      {
-        tag: "ปฏิทินวิชาการ",
-        date: "11 ต.ค. 64",
-        title: "ประกาศแจ้งผู้ปกครอง กำหนดการปฏิทินวิชาการ",
-        desc: "ดูกำหนดการสำคัญตลอดปีการศึกษา",
-        g1: "#3a2d7a",
+        tag: "เกียรติบัตร MATH TEST 2026",
+        date: "",
+        title: "ดาวน์โหลดเกียรติบัตร Narinukun Math Test 2026",
+        desc: "สำหรับผู้เข้าสอบทุกระดับชั้น",
+        g1: "#1f3a6e",
         g2: "#e8689b",
-        img: "images/banner/4.jpg",
-        url: "#calendar",
-        newTab: false,
+        img: "images/maht3.jpg",
+        url: "https://drive.google.com/drive/folders/1f51RmJSN-k6ONPZhxH8SARXjA5Pvn8yA",
+        newTab: true,
+      },
+      {
+        tag: "ดูคะแนน MATH TEST 2026",
+        date: "",
+        title: "ดูคะแนนรายบุคคล Narinukun Math Test 2026",
+        desc: "สำหรับนักเรียนทุกระดับชั้น ตรวจสอบคะแนนได้ที่นี่",
+        g1: "#1f3a6e",
+        g2: "#e8689b",
+        img: "images/maht2.jpg",
+        url: "https://script.google.com/macros/s/AKfycbxXEkpOXnk_9u8Lmnq-usnehHb55pIZTYIrh9uZt6rpiC1iwFRVB0vr0D2KlBX_dlIl/exec",
+        newTab: true,
       },
     ],
     staff: [
@@ -94,22 +93,18 @@ document.addEventListener("DOMContentLoaded", () => {
         img: "images/mm1.jpg",
       },
       {
-        name: "นางวิไล รักเรียน",
-        position: "รองผู้อำนวยการกลุ่มบริหารวิชาการ",
+        name: "นางระฑิยา อังคุระษี",
+        position:
+          "รองผู้อำนวยการกลุ่มบริหารวิชาการและรักษาราชการรองผู้อำนวยการกลุ่มบริหารทั่วไป",
         role: "deputy",
-        img: "images/staff/deputy1.jpg",
+        img: "images/mm3.jpg",
       },
       {
-        name: "นายสุเทพ มั่นคง",
-        position: "รองผู้อำนวยการกลุ่มบริหารงานบุคคล",
+        name: "นางสาวพชิรา บุญปัญญา",
+        position:
+          "รองผู้อำนวยการกลุ่มบริหารบุคคลและงบประมาณ และ รักษาราชการรองผู้อำนวยการกลุ่มบริหารกิจการนักเรียน",
         role: "deputy",
-        img: "images/staff/deputy2.jpg",
-      },
-      {
-        name: "นางปราณี สุขสม",
-        position: "รองผู้อำนวยการกลุ่มบริหารกิจการนักเรียน",
-        role: "deputy",
-        img: "images/staff/deputy3.jpg",
+        img: "images/mm2.png",
       },
     ],
     news: [
@@ -253,15 +248,57 @@ document.addEventListener("DOMContentLoaded", () => {
         stats: Array.isArray(parsed.stats)
           ? parsed.stats
           : clone(DEFAULT_DATA.stats),
-        banners: Array.isArray(parsed.banners)
-          ? parsed.banners
-          : clone(DEFAULT_DATA.banners),
-        staff: Array.isArray(parsed.staff)
-          ? parsed.staff.map((p) =>
-              p && p.role === "director" && p.img === "images/staff/director.jpg"
-                ? { ...p, img: "images/mm1.jpg" }
-                : p
+        banners:
+          Array.isArray(parsed.banners) &&
+          !(
+            parsed.banners.length > 0 &&
+            parsed.banners.every(
+              (b) => b && typeof b.img === "string" && b.img.startsWith("images/banner/")
             )
+          )
+            ? parsed.banners
+            : clone(DEFAULT_DATA.banners),
+        staff: Array.isArray(parsed.staff)
+          ? parsed.staff
+              .filter(
+                (p) =>
+                  !(
+                    p &&
+                    p.name === "นางปราณี สุขสม" &&
+                    p.img === "images/staff/deputy3.jpg"
+                  )
+              )
+              .map((p) => {
+              if (!p) return p;
+              if (p.role === "director" && p.img === "images/staff/director.jpg") {
+                return { ...p, img: "images/mm1.jpg" };
+              }
+              if (
+                p.name === "นางวิไล รักเรียน" &&
+                p.img === "images/staff/deputy1.jpg"
+              ) {
+                return {
+                  ...p,
+                  name: "นางระฑิยา อังคุระษี",
+                  position:
+                    "รองผู้อำนวยการกลุ่มบริหารวิชาการและรักษาราชการรองผู้อำนวยการกลุ่มบริหารทั่วไป",
+                  img: "images/mm3.jpg",
+                };
+              }
+              if (
+                p.name === "นายสุเทพ มั่นคง" &&
+                p.img === "images/staff/deputy2.jpg"
+              ) {
+                return {
+                  ...p,
+                  name: "นางสาวพชิรา บุญปัญญา",
+                  position:
+                    "รองผู้อำนวยการกลุ่มบริหารบุคคลและงบประมาณ และ รักษาราชการรองผู้อำนวยการกลุ่มบริหารกิจการนักเรียน",
+                  img: "images/mm2.png",
+                };
+              }
+              return p;
+            })
           : clone(DEFAULT_DATA.staff),
         news: Array.isArray(parsed.news)
           ? parsed.news
