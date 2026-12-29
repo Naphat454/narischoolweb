@@ -1,7 +1,7 @@
 {
   "name": "school-website",
   "version": "1.0.0",
-  "description": "เว็บไซต์โรงเรียนตัวอย่างวิทยา - Responsive School Website with Calendar and News",
+  "description": "เว็บไซต์โรงเรียนนารีนุกูล - Responsive School Website with Calendar and News",
   "scripts": {
     "start": "serve -l 5000 .",
     "dev": "serve -l 5000 .",

@@ -79,6 +79,20 @@ document.addEventListener("DOMContentLoaded", () => {
       { value: "6", label: "ระดับชั้น ม.1–ม.6" },
       { value: "80+", label: "ปีแห่งการศึกษา" },
     ],
+    identity: [
+      {
+        title: "เอกลักษณ์",
+        text: "“มุ่งสู่ความเป็นเลิศทางวิชาการและเทคโนโลยี”",
+      },
+      {
+        title: "อัตลักษณ์",
+        text: "“ยิ้มไหว้ ทักทาย แต่งกายดี”",
+      },
+      {
+        title: "ค่านิยม",
+        text: "“กรมท่า – ชมพู คู่คุณธรรม”",
+      },
+    ],
     banners: [
       {
         tag: "ระบบแจ้งปัญหาการใช้งานการศึกษาทางไกลและ ICT",
@@ -127,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
     staff: [
       {
-        name: "นายสมชาย ใจดี",
+        name: "ผู้อำนวยการโรงเรียน",
         position: "ผู้อำนวยการโรงเรียนนารีนุกูล",
         role: "director",
         img: "images/mm1.jpg",
@@ -263,6 +277,64 @@ document.addEventListener("DOMContentLoaded", () => {
         desc: "พิธีคารวะครูและกิจกรรมวันครู",
       },
     ],
+    gallery: [
+      {
+        date: "21 ต.ค. 69",
+        count: "50 รูป",
+        title: "กิจกรรม Symposium แลกเปลี่ยนเรียนรู้ (PLC) กับผู้เชี่ยวชาญภายนอก",
+        img: "images/gallery/1.jpg",
+        url: "http://narinukun.ac.th/gallery-detail_52280",
+      },
+      {
+        date: "22 ต.ค. 69",
+        count: "45 รูป",
+        title: "พิธีวางพวงมาลาถวายราชสักการะ ร.5",
+        img: "images/gallery/2.jpg",
+        url: "http://narinukun.ac.th/gallery-detail_52279",
+      },
+      {
+        date: "28 ส.ค. 69",
+        count: "25 รูป",
+        title: "อบรมความปลอดภัยในการใช้รถใช้ถนน ม.5",
+        img: "images/gallery/3.jpg",
+        url: "http://narinukun.ac.th/gallery-detail_52273",
+      },
+      {
+        date: "27 ก.ค. 69",
+        count: "55 รูป",
+        title: "พิธีลงนามถวายพระพร วันเฉลิมพระชนมพรรษา",
+        img: "images/gallery/4.jpg",
+        url: "http://narinukun.ac.th/gallery-detail_52263",
+      },
+      {
+        date: "2569",
+        count: "19 รูป",
+        title: "กิจกรรมวันสุนทรภู่และวันภาษาไทยแห่งชาติ",
+        img: "images/gallery/5.jpg",
+        url: "http://narinukun.ac.th/gallery-detail_52258",
+      },
+      {
+        date: "2 มิ.ย. 69",
+        count: "41 รูป",
+        title: "พิธีถวายพระพร สมเด็จพระนางเจ้าสุทิดาฯ",
+        img: "images/gallery/6.jpg",
+        url: "http://narinukun.ac.th/gallery-detail_52250",
+      },
+      {
+        date: "8 พ.ค. 69",
+        count: "25 รูป",
+        title: "ปฐมนิเทศนักเรียน ม.4 ปีการศึกษา 2569",
+        img: "images/gallery/7.jpg",
+        url: "http://narinukun.ac.th/gallery-detail_52246",
+      },
+      {
+        date: "7 พ.ค. 69",
+        count: "25 รูป",
+        title: "ปฐมนิเทศนักเรียน ม.1 ปีการศึกษา 2569",
+        img: "images/gallery/8.jpg",
+        url: "http://narinukun.ac.th/gallery-detail_52245",
+      },
+    ],
   };
 
   function clone(obj) {
@@ -285,63 +357,15 @@ document.addEventListener("DOMContentLoaded", () => {
       stats: Array.isArray(parsed.stats)
         ? parsed.stats
         : clone(DEFAULT_DATA.stats),
-      banners:
-        Array.isArray(parsed.banners) &&
-        !(
-          parsed.banners.length > 0 &&
-          parsed.banners.every(
-            (b) =>
-              b &&
-              typeof b.img === "string" &&
-              b.img.startsWith("images/banner/")
-          )
-        )
-          ? parsed.banners
-          : clone(DEFAULT_DATA.banners),
+      identity:
+        Array.isArray(parsed.identity) && parsed.identity.length > 0
+          ? parsed.identity
+          : clone(DEFAULT_DATA.identity),
+      banners: Array.isArray(parsed.banners)
+        ? parsed.banners
+        : clone(DEFAULT_DATA.banners),
       staff: Array.isArray(parsed.staff)
         ? parsed.staff
-            .filter(
-              (p) =>
-                !(
-                  p &&
-                  p.name === "นางปราณี สุขสม" &&
-                  p.img === "images/staff/deputy3.jpg"
-                )
-            )
-            .map((p) => {
-              if (!p) return p;
-              if (
-                p.role === "director" &&
-                p.img === "images/staff/director.jpg"
-              ) {
-                return { ...p, img: "images/mm1.jpg" };
-              }
-              if (
-                p.name === "นางวิไล รักเรียน" &&
-                p.img === "images/staff/deputy1.jpg"
-              ) {
-                return {
-                  ...p,
-                  name: "นางระฑิยา อังคุระษี",
-                  position:
-                    "รองผู้อำนวยการกลุ่มบริหารวิชาการและรักษาราชการรองผู้อำนวยการกลุ่มบริหารทั่วไป",
-                  img: "images/mm3.jpg",
-                };
-              }
-              if (
-                p.name === "นายสุเทพ มั่นคง" &&
-                p.img === "images/staff/deputy2.jpg"
-              ) {
-                return {
-                  ...p,
-                  name: "นางสาวพชิรา บุญปัญญา",
-                  position:
-                    "รองผู้อำนวยการกลุ่มบริหารบุคคลและงบประมาณ และ รักษาราชการรองผู้อำนวยการกลุ่มบริหารกิจการนักเรียน",
-                  img: "images/mm2.png",
-                };
-              }
-              return p;
-            })
         : clone(DEFAULT_DATA.staff),
       news: Array.isArray(parsed.news)
         ? parsed.news
@@ -349,6 +373,9 @@ document.addEventListener("DOMContentLoaded", () => {
       events: Array.isArray(parsed.events)
         ? parsed.events
         : clone(DEFAULT_DATA.events),
+      gallery: Array.isArray(parsed.gallery)
+        ? parsed.gallery
+        : clone(DEFAULT_DATA.gallery),
     };
   }
 
@@ -365,16 +392,27 @@ document.addEventListener("DOMContentLoaded", () => {
   let siteData = loadData();
   let currentStaffFilter = "all";
 
+  function getByteLength(str) {
+    try {
+      return new TextEncoder().encode(str).length;
+    } catch {
+      return str.length;
+    }
+  }
+
   function updateStorageStatusUI() {
     const statusEl = document.getElementById("admin-storage-status");
     const noteEl = document.getElementById("account-storage-note");
+    const sizeKB = Math.round(getByteLength(JSON.stringify(siteData)) / 1024);
+    const sizeNote = sizeKB > 0 ? ` · ขนาดข้อมูล ${sizeKB}/1024 KB` : "";
     if (statusEl) {
+      statusEl.classList.toggle("admin-size-warn", fbEnabled && sizeKB >= 700);
       if (!fbEnabled) {
         statusEl.textContent =
           "โหมดบันทึกเฉพาะเครื่อง (LocalStorage) — ใส่ค่าใน firebase-config.js เพื่อให้ทุกคนเห็นตรงกัน";
       } else if (fbSyncState === "online") {
         statusEl.textContent =
-          "เชื่อมต่อ Firebase แล้ว · บันทึกออนไลน์ (ทุกคนเห็นข้อมูลตรงกันทันที)";
+          `เชื่อมต่อ Firebase แล้ว · บันทึกออนไลน์${sizeNote}`;
       } else if (fbSyncState === "connecting") {
         statusEl.textContent = "กำลังเชื่อมต่อ Firebase Firestore...";
       } else {
@@ -385,7 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (noteEl) {
       noteEl.textContent = fbEnabled
-        ? "เชื่อมต่อ Firebase Firestore แล้ว ข้อมูลที่แก้ไขจะถูกบันทึกลงคลาวด์และอัปเดตให้ทุกคนที่เปิดเว็บเห็นตรงกันทันที สามารถส่งออก JSON เพื่อสำรองข้อมูลเพิ่มเติมได้"
+        ? `เชื่อมต่อ Firebase Firestore แล้ว (ขนาดข้อมูลปัจจุบันประมาณ ${sizeKB} KB จากลิมิต 1,024 KB) ข้อมูลที่แก้ไขจะอัปเดตให้ทุกคนเห็นตรงกันทันที แนะนำใช้ลิงก์รูปภาพแทนการอัปโหลดรูปใหญ่ เพื่อไม่ให้เกินโควต้าเอกสารเดียว`
         : "ตอนนี้ยังไม่ได้ตั้งค่า Firebase ข้อมูลที่แก้ไขจะถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ดูวิธีตั้งค่าได้ในไฟล์ FIREBASE-SETUP.md";
     }
   }
@@ -408,6 +446,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const payload = JSON.parse(JSON.stringify(siteData));
       payload.updatedAt = new Date().toISOString();
       payload.updatedBy = fbUser.email || ADMIN_USER;
+      const payloadBytes = getByteLength(JSON.stringify(payload));
+      const payloadKB = Math.round(payloadBytes / 1024);
+      if (payloadBytes > 980 * 1024) {
+        showToast(
+          `ข้อมูลใหญ่เกินกำหนด (${payloadKB} KB / 1,024 KB) กรุณาลดขนาดรูปหรือใช้ลิงก์รูปภาพแทน`,
+          "err"
+        );
+        updateStorageStatusUI();
+        return;
+      }
+      if (payloadBytes > 700 * 1024) {
+        showToast(
+          `แจ้งเตือน: ขนาดข้อมูลใกล้เต็มลิมิต Firestore (${payloadKB}/1,024 KB)`,
+          "ok"
+        );
+      }
 
       fbDb
         .collection(FIRESTORE_DOC_PATH[0])
@@ -726,17 +780,60 @@ document.addEventListener("DOMContentLoaded", () => {
         )
         .join("");
     }
+
+    const identityGrid = document.getElementById("services");
+    if (identityGrid && Array.isArray(siteData.identity)) {
+      const cards = identityGrid.querySelectorAll(".id-card");
+      siteData.identity.forEach((item, i) => {
+        const card = cards[i];
+        if (!card || !item) return;
+        const h3 = card.querySelector("h3");
+        const p = card.querySelector("p");
+        if (h3 && item.title) h3.textContent = item.title;
+        if (p) p.textContent = item.text || "";
+      });
+    }
   }
+
+  let newsExpanded = false;
+  const NEWS_INITIAL_LIMIT = 5;
+  const newsSearchInput = document.getElementById("news-search");
+  const newsCountEl = document.getElementById("news-count");
+  const newsMoreWrap = document.getElementById("news-more-wrap");
+  const newsMoreBtn = document.getElementById("news-more-btn");
 
   function renderNews() {
     const newsBox = document.querySelector("#news .news");
     if (!newsBox) return;
-    if (siteData.news.length === 0) {
-      newsBox.innerHTML =
-        '<p class="cal-empty">ยังไม่มีข่าวประชาสัมพันธ์</p>';
+    const q = newsSearchInput ? newsSearchInput.value.trim().toLowerCase() : "";
+    const filtered = siteData.news.filter((n) => {
+      if (!q) return true;
+      return (
+        String(n.text || "").toLowerCase().includes(q) ||
+        String(n.tag || "").toLowerCase().includes(q) ||
+        String(n.month || "").toLowerCase().includes(q) ||
+        String(n.day || "").toLowerCase().includes(q)
+      );
+    });
+
+    if (newsCountEl) {
+      newsCountEl.textContent = q
+        ? `พบ ${filtered.length} จาก ${siteData.news.length} ข่าว`
+        : `${siteData.news.length} ข่าว`;
+    }
+
+    if (filtered.length === 0) {
+      newsBox.innerHTML = q
+        ? '<p class="cal-empty">ไม่พบข่าวที่ตรงกับคำค้นหา</p>'
+        : '<p class="cal-empty">ยังไม่มีข่าวประชาสัมพันธ์</p>';
+      if (newsMoreWrap) newsMoreWrap.hidden = true;
       return;
     }
-    newsBox.innerHTML = siteData.news
+
+    const showAll = newsExpanded || Boolean(q);
+    const visible = showAll ? filtered : filtered.slice(0, NEWS_INITIAL_LIMIT);
+
+    newsBox.innerHTML = visible
       .map(
         (n) => `
         <a class="item" href="${escapeHtml(n.url || "#")}"${
@@ -752,6 +849,59 @@ document.addEventListener("DOMContentLoaded", () => {
           }${escapeHtml(n.text)}</p>
         </a>`
       )
+      .join("");
+
+    if (newsMoreWrap && newsMoreBtn) {
+      const hasMore = !q && filtered.length > NEWS_INITIAL_LIMIT;
+      newsMoreWrap.hidden = !hasMore;
+      if (hasMore) {
+        newsMoreBtn.textContent = newsExpanded
+          ? "ย่อรายการข่าว"
+          : `ดูข่าวเพิ่มเติม (อีก ${filtered.length - NEWS_INITIAL_LIMIT} ข่าว)`;
+      }
+    }
+  }
+
+  if (newsSearchInput) {
+    newsSearchInput.addEventListener("input", () => renderNews());
+  }
+  if (newsMoreBtn) {
+    newsMoreBtn.addEventListener("click", () => {
+      newsExpanded = !newsExpanded;
+      renderNews();
+    });
+  }
+
+  function renderGallery() {
+    const grid = document.getElementById("gallery-grid");
+    if (!grid) return;
+    const list = Array.isArray(siteData.gallery) ? siteData.gallery : [];
+    if (list.length === 0) {
+      grid.innerHTML =
+        '<p class="cal-empty" style="grid-column: 1 / -1">ยังไม่มีภาพกิจกรรม — เข้าสู่ระบบผู้ดูแลเพื่อเพิ่มภาพกิจกรรม</p>';
+      return;
+    }
+    grid.innerHTML = list
+      .map((g) => {
+        const href = g.url ? escapeHtml(g.url) : "#gallery";
+        const isExt = g.url && /^https?:\/\//.test(g.url);
+        const imgTag = g.img
+          ? `<img src="${escapeHtml(g.img)}" alt="${escapeHtml(
+              g.title || ""
+            )}" loading="lazy" onerror="this.remove()" />`
+          : "";
+        return `
+        <a class="gcard" href="${href}"${
+          isExt ? ' target="_blank" rel="noopener"' : ""
+        }>
+          ${imgTag}
+          <div class="gmeta">
+            ${g.date ? `<span class="gchip">${escapeHtml(g.date)}</span>` : ""}
+            ${g.count ? `<span class="gcnt">${escapeHtml(g.count)}</span>` : ""}
+          </div>
+          <b>${escapeHtml(g.title || "")}</b>
+        </a>`;
+      })
       .join("");
   }
 
@@ -896,7 +1046,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // ตรวจสอบวันหยุดตามปฏิทินไทยอัตโนมัติ (ถ้าไม่มีใน siteData.events ก็ยังแสดงสีวันหยุด)
+  // ตรวจสอบวันหยุดตามปฏิทินไทยอัตโนมัติ (วันคงที่ทุกปี + วันสำคัญทางจันทรคติปี 2569–2570)
   const thaiPublicHolidays = {
     "01-01": "วันขึ้นปีใหม่",
     "04-06": "วันจักรี",
@@ -914,6 +1064,23 @@ document.addEventListener("DOMContentLoaded", () => {
     "12-10": "วันรัฐธรรมนูญ",
     "12-31": "วันสิ้นปี",
   };
+  const thaiLunarHolidays = {
+    // พ.ศ. 2569 (2026)
+    "2026-03-03": "วันมาฆบูชา",
+    "2026-05-31": "วันวิสาขบูชา",
+    "2026-06-01": "วันหยุดชดเชยวันวิสาขบูชา",
+    "2026-07-29": "วันอาสาฬหบูชา",
+    "2026-07-30": "วันเข้าพรรษา",
+    // พ.ศ. 2570 (2027)
+    "2027-02-21": "วันมาฆบูชา",
+    "2027-02-22": "วันหยุดชดเชยวันมาฆบูชา",
+    "2027-05-20": "วันวิสาขบูชา",
+    "2027-07-18": "วันอาสาฬหบูชา",
+    "2027-07-19": "วันเข้าพรรษา / ชดเชย",
+  };
+  function getAutoThaiHoliday(dateStr) {
+    return thaiLunarHolidays[dateStr] || thaiPublicHolidays[dateStr.slice(5)] || "";
+  }
 
   function renderCalendar() {
     if (!calGrid) return;
@@ -952,7 +1119,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .map((ev, idx) => ({ ev, idx }))
         .filter((x) => x.ev.date === dateStr);
 
-      const autoHolidayTitle = thaiPublicHolidays[mmdd];
+      const autoHolidayTitle = getAutoThaiHoliday(dateStr);
       const hasHolidayEvent = dayEvs.some((x) => x.ev.type === "holiday");
       if (autoHolidayTitle || hasHolidayEvent) {
         btn.classList.add("hol");
@@ -1043,7 +1210,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter((x) => x.ev.date === dateStr);
 
     const mmdd = dateStr.slice(5);
-    const autoHolidayTitle = thaiPublicHolidays[mmdd];
+    const autoHolidayTitle = getAutoThaiHoliday(dateStr);
     const hasHolidayEvent = dayEvents.some((x) => x.ev.type === "holiday");
 
     let html = "";
@@ -1194,9 +1361,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const logged = isLoggedIn();
     const displayName = getAdminDisplayName();
     const bannerEditBtn = document.getElementById("banner-edit-btn");
+    const galleryEditBtn = document.getElementById("gallery-edit-btn");
     if (adminBar) adminBar.hidden = !logged;
     if (calAddBtn) calAddBtn.hidden = !logged;
     if (bannerEditBtn) bannerEditBtn.hidden = !logged;
+    if (galleryEditBtn) galleryEditBtn.hidden = !logged;
     if (loginView) loginView.hidden = logged;
     if (loggedView) loggedView.hidden = !logged;
     if (adminBarUser) adminBarUser.textContent = displayName;
@@ -1346,6 +1515,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const openNewsTabBtn = document.getElementById("open-news-tab");
   const openBannerTabBtn = document.getElementById("open-banner-tab");
   const bannerEditBtn = document.getElementById("banner-edit-btn");
+  const galleryEditBtn = document.getElementById("gallery-edit-btn");
 
   if (openPanelBtn)
     openPanelBtn.addEventListener("click", () => openAdminModal("general"));
@@ -1364,6 +1534,8 @@ document.addEventListener("DOMContentLoaded", () => {
     openBannerTabBtn.addEventListener("click", () => openAdminModal("banners"));
   if (bannerEditBtn)
     bannerEditBtn.addEventListener("click", () => openAdminModal("banners"));
+  if (galleryEditBtn)
+    galleryEditBtn.addEventListener("click", () => openAdminModal("gallery"));
 
   // Tabs inside Admin Modal
   const tabBtns = adminModal ? adminModal.querySelectorAll(".atab") : [];
@@ -1394,6 +1566,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderAdminNewsList();
     renderAdminStaffList();
     renderAdminCalendarList();
+    renderAdminGalleryList();
     switchTab(tabName);
     if (adminModal) adminModal.removeAttribute("hidden");
   }
@@ -1440,6 +1613,26 @@ document.addEventListener("DOMContentLoaded", () => {
         )
         .join("");
     }
+
+    const identityList = document.getElementById("ed-identity-list");
+    if (identityList) {
+      const idItems = Array.isArray(siteData.identity)
+        ? siteData.identity
+        : clone(DEFAULT_DATA.identity);
+      identityList.innerHTML = idItems
+        .map(
+          (item, i) => `
+          <div class="aidentity-row">
+            <input type="text" data-id-title="${i}" value="${escapeHtml(
+            item.title || ""
+          )}" placeholder="หัวข้อ" />
+            <input type="text" data-id-text="${i}" value="${escapeHtml(
+            item.text || ""
+          )}" placeholder="ข้อความ" />
+          </div>`
+        )
+        .join("");
+    }
   }
 
   const formGeneral = document.getElementById("form-general");
@@ -1461,6 +1654,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return {
           value: val ? val.value.trim() : "",
           label: lbl ? lbl.value.trim() : "",
+        };
+      });
+      const idBase = Array.isArray(siteData.identity)
+        ? siteData.identity
+        : clone(DEFAULT_DATA.identity);
+      siteData.identity = idBase.map((item, i) => {
+        const t = formGeneral.querySelector(`[data-id-title="${i}"]`);
+        const tx = formGeneral.querySelector(`[data-id-text="${i}"]`);
+        return {
+          title: t ? t.value.trim() : item.title,
+          text: tx ? tx.value.trim() : item.text,
         };
       });
       saveData();
@@ -2002,6 +2206,113 @@ document.addEventListener("DOMContentLoaded", () => {
   if (adminCalFilter)
     adminCalFilter.addEventListener("input", renderAdminCalendarList);
 
+  // --- Tab: Gallery (ภาพกิจกรรม) ---
+  const formGallery = document.getElementById("form-gallery");
+  const galCancelBtn = document.getElementById("gal-cancel-btn");
+
+  function resetGalleryForm() {
+    const idxEl = document.getElementById("gallery-edit-idx");
+    if (idxEl) idxEl.value = "-1";
+    const titleEl = document.getElementById("gallery-form-title");
+    if (titleEl) titleEl.textContent = "เพิ่มภาพกิจกรรม";
+    const saveEl = document.getElementById("gal-save-btn");
+    if (saveEl) saveEl.textContent = "เพิ่มภาพกิจกรรม";
+    if (galCancelBtn) galCancelBtn.hidden = true;
+    if (formGallery) formGallery.reset();
+  }
+
+  function startEditGallery(idx) {
+    const g = siteData.gallery[idx];
+    if (!g) return;
+    document.getElementById("gallery-edit-idx").value = String(idx);
+    document.getElementById("gal-date").value = g.date || "";
+    document.getElementById("gal-count").value = g.count || "";
+    document.getElementById("gal-title").value = g.title || "";
+    document.getElementById("gal-img").value = g.img || "";
+    document.getElementById("gal-url").value = g.url || "";
+    document.getElementById("gallery-form-title").textContent =
+      "แก้ไขภาพกิจกรรม";
+    document.getElementById("gal-save-btn").textContent = "บันทึกการแก้ไข";
+    if (galCancelBtn) galCancelBtn.hidden = false;
+    formGallery.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function renderAdminGalleryList() {
+    const box = document.getElementById("admin-gallery-list");
+    if (!box) return;
+    const list = Array.isArray(siteData.gallery) ? siteData.gallery : [];
+    if (list.length === 0) {
+      box.innerHTML = '<p class="cal-empty">ยังไม่มีภาพกิจกรรม</p>';
+      return;
+    }
+    box.innerHTML = list
+      .map(
+        (g, i) => `
+        <div class="alist-item">
+          <div class="alist-thumb">${
+            g.img
+              ? `<img src="${escapeHtml(g.img)}" alt="" onerror="this.remove()" />`
+              : ""
+          }</div>
+          <div class="alist-info">
+            <b>${escapeHtml(g.title || "(ไม่มีชื่อกิจกรรม)")}</b>
+            <small>${escapeHtml(g.date || "-")}${
+          g.count ? " · " + escapeHtml(g.count) : ""
+        }</small>
+          </div>
+          <div class="alist-acts">
+            <button type="button" class="abtn sm" data-g-edit="${i}">แก้ไข</button>
+            <button type="button" class="abtn sm danger" data-g-del="${i}">ลบ</button>
+          </div>
+        </div>`
+      )
+      .join("");
+
+    box.querySelectorAll("[data-g-edit]").forEach((btn) => {
+      btn.addEventListener("click", () =>
+        startEditGallery(Number(btn.dataset.gEdit))
+      );
+    });
+    box.querySelectorAll("[data-g-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (confirm("ต้องการลบอัลบั้มภาพกิจกรรมนี้หรือไม่?")) {
+          siteData.gallery.splice(Number(btn.dataset.gDel), 1);
+          saveData();
+          renderGallery();
+          renderAdminGalleryList();
+          showToast("ลบภาพกิจกรรมเรียบร้อยแล้ว");
+        }
+      });
+    });
+  }
+
+  if (formGallery) {
+    formGallery.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!Array.isArray(siteData.gallery)) siteData.gallery = [];
+      const idx = Number(document.getElementById("gallery-edit-idx").value);
+      const item = {
+        date: document.getElementById("gal-date").value.trim(),
+        count: document.getElementById("gal-count").value.trim(),
+        title: document.getElementById("gal-title").value.trim(),
+        img: document.getElementById("gal-img").value.trim(),
+        url: document.getElementById("gal-url").value.trim(),
+      };
+      if (idx >= 0) {
+        siteData.gallery[idx] = item;
+        showToast("แก้ไขภาพกิจกรรมเรียบร้อยแล้ว");
+      } else {
+        siteData.gallery.unshift(item);
+        showToast("เพิ่มภาพกิจกรรมเรียบร้อยแล้ว");
+      }
+      saveData();
+      renderGallery();
+      renderAdminGalleryList();
+      resetGalleryForm();
+    });
+  }
+  if (galCancelBtn) galCancelBtn.addEventListener("click", resetGalleryForm);
+
   // --- Tab 5: Account & Backup ---
   const formPass = document.getElementById("form-pass");
   if (formPass) {
@@ -2085,6 +2396,7 @@ document.addEventListener("DOMContentLoaded", () => {
           renderAdminNewsList();
           renderAdminStaffList();
           renderAdminCalendarList();
+          renderAdminGalleryList();
           showToast("นำเข้าข้อมูลเรียบร้อยแล้ว");
         } catch {
           showToast("ไฟล์ JSON ไม่ถูกต้อง", "err");
@@ -2111,6 +2423,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderAdminNewsList();
         renderAdminStaffList();
         renderAdminCalendarList();
+        renderAdminGalleryList();
         showToast("รีเซ็ตข้อมูลเป็นค่าเริ่มต้นแล้ว");
       }
     });
@@ -2378,6 +2691,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderNews();
     renderStaff();
     renderCalendar();
+    renderGallery();
     observeReveals();
     onScroll();
   }
@@ -2407,6 +2721,7 @@ document.addEventListener("DOMContentLoaded", () => {
               renderAdminNewsList();
               renderAdminStaffList();
               renderAdminCalendarList();
+              renderAdminGalleryList();
             }
           }
           updateStorageStatusUI();
