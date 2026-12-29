@@ -40,12 +40,16 @@
 html {
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px);
   scroll-behavior: smooth;
+  overflow-x: clip;
+  width: 100%;
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
+  overflow-x: clip;
+  width: 100%;
   background-color: var(--bg);
   background-image: radial-gradient(
       ellipse 80% 45% at 15% 0%,
@@ -106,6 +110,70 @@ input:focus-visible {
   max-width: none;
   margin: 0 auto;
   padding: 0 clamp(16px, 2.5vw, 32px);
+}
+@media (max-width: 600px) {
+  nav .wrap {
+    padding: 0 12px;
+    gap: 8px;
+    height: 60px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 0.94rem;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .brand > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    flex: none;
+  }
+  .nav-actions {
+    gap: 6px;
+    flex: none;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+  .cta-pill {
+    padding: 7px 11px;
+    font-size: 0.82rem;
+    gap: 5px;
+  }
+  .cta-pill .grid-ico {
+    width: 14px;
+    height: 14px;
+  }
+  .cta-pill .chev {
+    width: 13px;
+    height: 13px;
+  }
+  .hero-full {
+    min-height: auto;
+    padding: 40px 0 68px;
+  }
+  .hero-full .wrap {
+    padding: 0 16px;
+  }
+  .hero-stats .stat {
+    min-width: 0;
+  }
+}
+@media (max-width: 440px) {
+  .cta-pill > span {
+    display: none;
+  }
+  .cta-pill {
+    padding: 7px 10px;
+  }
 }
 body::before {
   content: "";
