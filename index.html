@@ -904,7 +904,7 @@
               <input
                 id="u"
                 type="text"
-                placeholder="ชื่อผู้ใช้"
+                placeholder="อีเมลผู้ดูแล / ชื่อผู้ใช้"
                 autocomplete="username"
               />
               <input
@@ -1262,7 +1262,7 @@
         <div class="admin-head">
           <div>
             <h2 id="admin-modal-title">จัดการข้อมูลเว็บไซต์</h2>
-            <small>บันทึกข้อมูลอัตโนมัติในเบราว์เซอร์ (LocalStorage)</small>
+            <small id="admin-storage-status">กำลังตรวจสอบการเชื่อมต่อฐานข้อมูล...</small>
           </div>
           <button
             type="button"
@@ -1670,9 +1670,9 @@
 
             <div class="acard">
               <h4 class="asub">สำรองและคืนค่าข้อมูล</h4>
-              <p class="anote">
-                ข้อมูลทั้งหมดที่แก้ไขจะถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้
-                คุณสามารถส่งออกเป็นไฟล์ JSON เพื่อสำรองข้อมูลหรือนำไปใช้ต่อได้
+              <p class="anote" id="account-storage-note">
+                หากเชื่อมต่อ Firebase แล้ว ข้อมูลที่แก้ไขจะถูกบันทึกลง Cloud Firestore
+                และอัปเดตให้ทุกคนที่เปิดเว็บไซต์เห็นตรงกันทันที
               </p>
               <div class="aactions">
                 <button type="button" class="abtn" id="btn-export">
@@ -1703,6 +1703,10 @@
     >
       ↑
     </button>
-    <script src="script.js?v=26"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js?v=1"></script>
+    <script src="script.js?v=27"></script>
   </body>
 </html>

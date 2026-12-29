@@ -5,6 +5,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const SESSION_KEY = "school_admin_session_v1";
   const ADMIN_USER = "admin";
   const DEFAULT_PASS = "1234";
+  const FIRESTORE_DOC_PATH = ["site", "data"];
+
+  // ===== Firebase Initialization (Firestore + Auth) =====
+  function isFirebaseConfigured() {
+    const cfg = window.FIREBASE_CONFIG;
+    if (!cfg || typeof cfg !== "object") return false;
+    const key = String(cfg.apiKey || "").trim();
+    const pid = String(cfg.projectId || "").trim();
+    return (
+      Boolean(key) &&
+      Boolean(pid) &&
+      !key.startsWith("YOUR_") &&
+      !pid.startsWith("YOUR_") &&
+      typeof firebase !== "undefined"
+    );
+  }
+
+  let fbEnabled = false;
+  let fbAuth = null;
+  let fbDb = null;
+  let fbUser = null;
+  let fbSyncState = "local"; // "local" | "connecting" | "online" | "error"
+  let fbLastError = "";
+
+  if (isFirebaseConfigured()) {
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(window.FIREBASE_CONFIG);
+      }
+      fbAuth = firebase.auth();
+      fbDb = firebase.firestore();
+      fbEnabled = true;
+      fbSyncState = "connecting";
+    } catch (err) {
+      console.error("Firebase init failed:", err);
+      fbEnabled = false;
+      fbSyncState = "error";
+      fbLastError = err && err.message ? err.message : "init error";
+    }
+  }
 
   const EVENT_LABELS = {
     holiday: "วันหยุด",
@@ -238,39 +278,42 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/'/g, "&#39;");
   }
 
-  function loadData() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return clone(DEFAULT_DATA);
-      const parsed = JSON.parse(raw);
-      return {
-        general: { ...DEFAULT_DATA.general, ...(parsed.general || {}) },
-        stats: Array.isArray(parsed.stats)
-          ? parsed.stats
-          : clone(DEFAULT_DATA.stats),
-        banners:
-          Array.isArray(parsed.banners) &&
-          !(
-            parsed.banners.length > 0 &&
-            parsed.banners.every(
-              (b) => b && typeof b.img === "string" && b.img.startsWith("images/banner/")
-            )
+  function normalizeSiteData(parsed) {
+    if (!parsed || typeof parsed !== "object") return clone(DEFAULT_DATA);
+    return {
+      general: { ...DEFAULT_DATA.general, ...(parsed.general || {}) },
+      stats: Array.isArray(parsed.stats)
+        ? parsed.stats
+        : clone(DEFAULT_DATA.stats),
+      banners:
+        Array.isArray(parsed.banners) &&
+        !(
+          parsed.banners.length > 0 &&
+          parsed.banners.every(
+            (b) =>
+              b &&
+              typeof b.img === "string" &&
+              b.img.startsWith("images/banner/")
           )
-            ? parsed.banners
-            : clone(DEFAULT_DATA.banners),
-        staff: Array.isArray(parsed.staff)
-          ? parsed.staff
-              .filter(
-                (p) =>
-                  !(
-                    p &&
-                    p.name === "นางปราณี สุขสม" &&
-                    p.img === "images/staff/deputy3.jpg"
-                  )
-              )
-              .map((p) => {
+        )
+          ? parsed.banners
+          : clone(DEFAULT_DATA.banners),
+      staff: Array.isArray(parsed.staff)
+        ? parsed.staff
+            .filter(
+              (p) =>
+                !(
+                  p &&
+                  p.name === "นางปราณี สุขสม" &&
+                  p.img === "images/staff/deputy3.jpg"
+                )
+            )
+            .map((p) => {
               if (!p) return p;
-              if (p.role === "director" && p.img === "images/staff/director.jpg") {
+              if (
+                p.role === "director" &&
+                p.img === "images/staff/director.jpg"
+              ) {
                 return { ...p, img: "images/mm1.jpg" };
               }
               if (
@@ -299,14 +342,21 @@ document.addEventListener("DOMContentLoaded", () => {
               }
               return p;
             })
-          : clone(DEFAULT_DATA.staff),
-        news: Array.isArray(parsed.news)
-          ? parsed.news
-          : clone(DEFAULT_DATA.news),
-        events: Array.isArray(parsed.events)
-          ? parsed.events
-          : clone(DEFAULT_DATA.events),
-      };
+        : clone(DEFAULT_DATA.staff),
+      news: Array.isArray(parsed.news)
+        ? parsed.news
+        : clone(DEFAULT_DATA.news),
+      events: Array.isArray(parsed.events)
+        ? parsed.events
+        : clone(DEFAULT_DATA.events),
+    };
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return clone(DEFAULT_DATA);
+      return normalizeSiteData(JSON.parse(raw));
     } catch {
       return clone(DEFAULT_DATA);
     }
@@ -315,11 +365,73 @@ document.addEventListener("DOMContentLoaded", () => {
   let siteData = loadData();
   let currentStaffFilter = "all";
 
-  function saveData() {
+  function updateStorageStatusUI() {
+    const statusEl = document.getElementById("admin-storage-status");
+    const noteEl = document.getElementById("account-storage-note");
+    if (statusEl) {
+      if (!fbEnabled) {
+        statusEl.textContent =
+          "โหมดบันทึกเฉพาะเครื่อง (LocalStorage) — ใส่ค่าใน firebase-config.js เพื่อให้ทุกคนเห็นตรงกัน";
+      } else if (fbSyncState === "online") {
+        statusEl.textContent =
+          "เชื่อมต่อ Firebase แล้ว · บันทึกออนไลน์ (ทุกคนเห็นข้อมูลตรงกันทันที)";
+      } else if (fbSyncState === "connecting") {
+        statusEl.textContent = "กำลังเชื่อมต่อ Firebase Firestore...";
+      } else {
+        statusEl.textContent = `เชื่อมต่อ Firebase มีปัญหา: ${
+          fbLastError || "ตรวจสอบการตั้งค่าและ Firestore Rules"
+        }`;
+      }
+    }
+    if (noteEl) {
+      noteEl.textContent = fbEnabled
+        ? "เชื่อมต่อ Firebase Firestore แล้ว ข้อมูลที่แก้ไขจะถูกบันทึกลงคลาวด์และอัปเดตให้ทุกคนที่เปิดเว็บเห็นตรงกันทันที สามารถส่งออก JSON เพื่อสำรองข้อมูลเพิ่มเติมได้"
+        : "ตอนนี้ยังไม่ได้ตั้งค่า Firebase ข้อมูลที่แก้ไขจะถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ดูวิธีตั้งค่าได้ในไฟล์ FIREBASE-SETUP.md";
+    }
+  }
+
+  function saveLocalCache() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
     } catch {
-      showToast("ไม่สามารถบันทึกข้อมูลในเบราว์เซอร์ได้", "err");
+      // ignore quota error when caching locally
+    }
+  }
+
+  function saveData() {
+    saveLocalCache();
+    if (fbEnabled && fbDb) {
+      if (!fbUser) {
+        showToast("กรุณาเข้าสู่ระบบผู้ดูแลก่อนบันทึกขึ้นออนไลน์", "err");
+        return;
+      }
+      const payload = JSON.parse(JSON.stringify(siteData));
+      payload.updatedAt = new Date().toISOString();
+      payload.updatedBy = fbUser.email || ADMIN_USER;
+
+      fbDb
+        .collection(FIRESTORE_DOC_PATH[0])
+        .doc(FIRESTORE_DOC_PATH[1])
+        .set(payload)
+        .then(() => {
+          fbSyncState = "online";
+          fbLastError = "";
+          updateStorageStatusUI();
+        })
+        .catch((err) => {
+          console.error("Firestore save error:", err);
+          fbSyncState = "error";
+          fbLastError = err && err.code ? err.code : "save failed";
+          updateStorageStatusUI();
+          if (err && /size|exceeds/i.test(String(err.message || ""))) {
+            showToast(
+              "ขนาดข้อมูลเกินกำหนด (แนะนำใช้ลิงก์รูปภาพแทนการอัปโหลดรูปใหญ่)",
+              "err"
+            );
+          } else {
+            showToast("บันทึกขึ้น Firebase ไม่สำเร็จ ตรวจสอบสิทธิ์ผู้ใช้", "err");
+          }
+        });
     }
   }
 
@@ -327,7 +439,15 @@ document.addEventListener("DOMContentLoaded", () => {
     return localStorage.getItem(AUTH_PASS_KEY) || DEFAULT_PASS;
   }
 
+  function getAdminDisplayName() {
+    if (fbEnabled && fbUser) {
+      return fbUser.email || ADMIN_USER;
+    }
+    return ADMIN_USER;
+  }
+
   function isLoggedIn() {
+    if (fbEnabled) return Boolean(fbUser);
     return sessionStorage.getItem(SESSION_KEY) === "1";
   }
 
@@ -1072,28 +1192,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function syncAuthUI() {
     const logged = isLoggedIn();
+    const displayName = getAdminDisplayName();
     const bannerEditBtn = document.getElementById("banner-edit-btn");
     if (adminBar) adminBar.hidden = !logged;
     if (calAddBtn) calAddBtn.hidden = !logged;
     if (bannerEditBtn) bannerEditBtn.hidden = !logged;
     if (loginView) loginView.hidden = logged;
     if (loggedView) loggedView.hidden = !logged;
-    if (adminBarUser) adminBarUser.textContent = ADMIN_USER;
-    if (adminUserLabel) adminUserLabel.textContent = ADMIN_USER;
+    if (adminBarUser) adminBarUser.textContent = displayName;
+    if (adminUserLabel) adminUserLabel.textContent = displayName;
     if (navLoginBtn) {
       navLoginBtn.textContent = logged ? "จัดการเว็บ" : "เข้าสู่ระบบ";
     }
+    if (
+      userIn &&
+      !userIn.value &&
+      fbEnabled &&
+      typeof window.FIREBASE_ADMIN_EMAIL === "string" &&
+      window.FIREBASE_ADMIN_EMAIL.trim()
+    ) {
+      userIn.value = window.FIREBASE_ADMIN_EMAIL.trim();
+    }
+    updateStorageStatusUI();
   }
 
-  function handleLogin() {
+  async function handleLogin() {
     if (!userIn || !passIn || !msgEl) return;
     const u = userIn.value.trim();
     const p = passIn.value.trim();
     if (!u || !p) {
       msgEl.style.color = "#d23a3a";
-      msgEl.textContent = "กรุณากรอกชื่อผู้ใช้และรหัสผ่าน";
+      msgEl.textContent = fbEnabled
+        ? "กรุณากรอกอีเมลผู้ดูแลและรหัสผ่าน"
+        : "กรุณากรอกชื่อผู้ใช้และรหัสผ่าน";
       return;
     }
+
+    if (fbEnabled && fbAuth) {
+      loginBtn.disabled = true;
+      msgEl.style.color = "var(--primary)";
+      msgEl.textContent = "กำลังตรวจสอบบัญชี...";
+      try {
+        const cred = await fbAuth.signInWithEmailAndPassword(u, p);
+        fbUser = cred.user;
+        passIn.value = "";
+        msgEl.textContent = "";
+        syncAuthUI();
+        showToast("เข้าสู่ระบบผู้ดูแล (Firebase) เรียบร้อยแล้ว");
+        openAdminModal("general");
+      } catch (err) {
+        const code = err && err.code ? err.code : "";
+        msgEl.style.color = "#d23a3a";
+        if (
+          code === "auth/invalid-credential" ||
+          code === "auth/wrong-password" ||
+          code === "auth/user-not-found"
+        ) {
+          msgEl.textContent = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
+        } else if (code === "auth/invalid-email") {
+          msgEl.textContent = "รูปแบบอีเมลไม่ถูกต้อง";
+        } else if (code === "auth/too-many-requests") {
+          msgEl.textContent = "ลองผิดหลายครั้งเกินไป กรุณารอสักครู่";
+        } else {
+          msgEl.textContent = `เข้าสู่ระบบไม่สำเร็จ (${code || "error"})`;
+        }
+      } finally {
+        loginBtn.disabled = false;
+      }
+      return;
+    }
+
     if (u === ADMIN_USER && p === getStoredPassword()) {
       sessionStorage.setItem(SESSION_KEY, "1");
       passIn.value = "";
@@ -1108,8 +1276,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function handleLogout() {
-    sessionStorage.removeItem(SESSION_KEY);
+  async function handleLogout() {
+    if (fbEnabled && fbAuth) {
+      try {
+        await fbAuth.signOut();
+      } catch {
+        // ignore signOut error
+      }
+      fbUser = null;
+    } else {
+      sessionStorage.removeItem(SESSION_KEY);
+    }
     if (adminModal) adminModal.setAttribute("hidden", "");
     syncAuthUI();
     showToast("ออกจากระบบเรียบร้อยแล้ว");
@@ -1123,12 +1300,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   if (forgotLink) {
-    forgotLink.addEventListener("click", (e) => {
+    forgotLink.addEventListener("click", async (e) => {
       e.preventDefault();
-      if (msgEl) {
-        msgEl.style.color = "var(--primary)";
-        msgEl.textContent = `บัญชีเริ่มต้น: ${ADMIN_USER} / ${DEFAULT_PASS}`;
+      if (!msgEl) return;
+      if (fbEnabled && fbAuth) {
+        const email = userIn ? userIn.value.trim() : "";
+        if (!email) {
+          msgEl.style.color = "#d23a3a";
+          msgEl.textContent = "กรอกอีเมลผู้ดูแลก่อน แล้วกดลืมรหัสผ่านอีกครั้ง";
+          return;
+        }
+        try {
+          await fbAuth.sendPasswordResetEmail(email);
+          msgEl.style.color = "var(--primary)";
+          msgEl.textContent = "ส่งลิงก์รีเซ็ตรหัสผ่านไปยังอีเมลแล้ว";
+        } catch (err) {
+          msgEl.style.color = "#d23a3a";
+          msgEl.textContent = `ส่งอีเมลไม่สำเร็จ (${err.code || "error"})`;
+        }
+        return;
       }
+      msgEl.style.color = "var(--primary)";
+      msgEl.textContent = `บัญชีเริ่มต้น: ${ADMIN_USER} / ${DEFAULT_PASS}`;
     });
   }
 
@@ -1485,7 +1678,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function compressImageFile(file, maxWidth = 1280, quality = 0.78) {
+  function compressImageFile(file, maxWidth = 960, quality = 0.72) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -1812,10 +2005,39 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Tab 5: Account & Backup ---
   const formPass = document.getElementById("form-pass");
   if (formPass) {
-    formPass.addEventListener("submit", (e) => {
+    formPass.addEventListener("submit", async (e) => {
       e.preventDefault();
       const oldPw = document.getElementById("pw-old").value;
       const newPw = document.getElementById("pw-new").value;
+
+      if (fbEnabled && fbAuth && fbUser) {
+        if (newPw.length < 6) {
+          showToast("รหัสผ่านใหม่สำหรับ Firebase ต้องมีอย่างน้อย 6 ตัวอักษร", "err");
+          return;
+        }
+        try {
+          const cred = firebase.auth.EmailAuthProvider.credential(
+            fbUser.email,
+            oldPw
+          );
+          await fbUser.reauthenticateWithCredential(cred);
+          await fbUser.updatePassword(newPw);
+          formPass.reset();
+          showToast("เปลี่ยนรหัสผ่าน Firebase เรียบร้อยแล้ว");
+        } catch (err) {
+          const code = err && err.code ? err.code : "";
+          if (
+            code === "auth/wrong-password" ||
+            code === "auth/invalid-credential"
+          ) {
+            showToast("รหัสผ่านเดิมไม่ถูกต้อง", "err");
+          } else {
+            showToast(`เปลี่ยนรหัสผ่านไม่สำเร็จ (${code || "error"})`, "err");
+          }
+        }
+        return;
+      }
+
       if (oldPw !== getStoredPassword()) {
         showToast("รหัสผ่านเดิมไม่ถูกต้อง", "err");
         return;
@@ -1855,24 +2077,11 @@ document.addEventListener("DOMContentLoaded", () => {
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result));
-          siteData = {
-            general: { ...DEFAULT_DATA.general, ...(parsed.general || {}) },
-            stats: Array.isArray(parsed.stats)
-              ? parsed.stats
-              : clone(DEFAULT_DATA.stats),
-            staff: Array.isArray(parsed.staff)
-              ? parsed.staff
-              : clone(DEFAULT_DATA.staff),
-            news: Array.isArray(parsed.news)
-              ? parsed.news
-              : clone(DEFAULT_DATA.news),
-            events: Array.isArray(parsed.events)
-              ? parsed.events
-              : clone(DEFAULT_DATA.events),
-          };
+          siteData = normalizeSiteData(parsed);
           saveData();
           renderAll();
           fillGeneralForm();
+          renderAdminBannerList();
           renderAdminNewsList();
           renderAdminStaffList();
           renderAdminCalendarList();
@@ -1898,6 +2107,7 @@ document.addEventListener("DOMContentLoaded", () => {
         saveData();
         renderAll();
         fillGeneralForm();
+        renderAdminBannerList();
         renderAdminNewsList();
         renderAdminStaffList();
         renderAdminCalendarList();
@@ -2172,6 +2382,45 @@ document.addEventListener("DOMContentLoaded", () => {
     onScroll();
   }
 
+  function startFirebaseSync() {
+    if (!fbEnabled || !fbAuth || !fbDb) return;
+
+    fbAuth.onAuthStateChanged((user) => {
+      fbUser = user || null;
+      syncAuthUI();
+    });
+
+    fbDb
+      .collection(FIRESTORE_DOC_PATH[0])
+      .doc(FIRESTORE_DOC_PATH[1])
+      .onSnapshot(
+        (doc) => {
+          fbSyncState = "online";
+          fbLastError = "";
+          if (doc.exists) {
+            siteData = normalizeSiteData(doc.data());
+            saveLocalCache();
+            renderAll();
+            if (adminModal && !adminModal.hasAttribute("hidden")) {
+              fillGeneralForm();
+              renderAdminBannerList();
+              renderAdminNewsList();
+              renderAdminStaffList();
+              renderAdminCalendarList();
+            }
+          }
+          updateStorageStatusUI();
+        },
+        (err) => {
+          console.error("Firestore listen error:", err);
+          fbSyncState = "error";
+          fbLastError = err && err.code ? err.code : "read failed";
+          updateStorageStatusUI();
+        }
+      );
+  }
+
   syncAuthUI();
   renderAll();
+  startFirebaseSync();
 });
