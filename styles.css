@@ -15,27 +15,29 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0c1428;
-    --surface: #152242;
-    --text: #eef2fb;
-    --muted: #9fb0cf;
-    --primary: #5c86dc;
-    --primary2: #f07aae;
-    --accent: #ff9ec4;
-    --line: #243556;
-    --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-    --glass: rgba(21, 34, 66, 0.82);
+    --bg: #090f1d;
+    --surface: #111a2e;
+    --text: #eef2fa;
+    --muted: #98a8c7;
+    --primary: #7aa2f7;
+    --primary2: #f48fb8;
+    --accent: #ffa8cb;
+    --line: rgba(148, 179, 232, 0.14);
+    --shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65);
+    --glass: rgba(13, 21, 38, 0.84);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0c1428;
-  --surface: #152242;
-  --text: #eef2fb;
-  --muted: #9fb0cf;
-  --primary: #5c86dc;
-  --primary2: #f07aae;
-  --line: #243556;
-  --glass: rgba(21, 34, 66, 0.82);
+  --bg: #090f1d;
+  --surface: #111a2e;
+  --text: #eef2fa;
+  --muted: #98a8c7;
+  --primary: #7aa2f7;
+  --primary2: #f48fb8;
+  --accent: #ffa8cb;
+  --line: rgba(148, 179, 232, 0.14);
+  --shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65);
+  --glass: rgba(13, 21, 38, 0.84);
 }
 html {
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px);
@@ -69,30 +71,30 @@ body {
 }
 :root[data-theme="dark"] body {
   background-image: radial-gradient(
-      ellipse 80% 45% at 15% 0%,
-      rgba(240, 122, 174, 0.12),
+      ellipse 70% 40% at 12% 0%,
+      rgba(244, 143, 184, 0.1),
       transparent 60%
     ),
     radial-gradient(
-      ellipse 70% 45% at 88% 4%,
-      rgba(92, 134, 220, 0.14),
+      ellipse 65% 40% at 88% 4%,
+      rgba(122, 162, 247, 0.11),
       transparent 60%
     ),
-    linear-gradient(180deg, #0b1429 0%, #101b36 55%, #1a142d 100%);
+    linear-gradient(180deg, #080e1b 0%, #0b1324 55%, #111327 100%);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body {
     background-image: radial-gradient(
-        ellipse 80% 45% at 15% 0%,
-        rgba(240, 122, 174, 0.12),
+        ellipse 70% 40% at 12% 0%,
+        rgba(244, 143, 184, 0.1),
         transparent 60%
       ),
       radial-gradient(
-        ellipse 70% 45% at 88% 4%,
-        rgba(92, 134, 220, 0.14),
+        ellipse 65% 40% at 88% 4%,
+        rgba(122, 162, 247, 0.11),
         transparent 60%
       ),
-      linear-gradient(180deg, #0b1429 0%, #101b36 55%, #1a142d 100%);
+      linear-gradient(180deg, #080e1b 0%, #0b1324 55%, #111327 100%);
   }
 }
 a {
@@ -3081,6 +3083,135 @@ footer .wrap {
 .admin-size-warn {
   color: #b45309 !important;
   font-weight: 500;
+}
+/* ===== Dark Mode Visual Polish ===== */
+:root[data-theme="dark"] .id-card {
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.65);
+}
+:root[data-theme="dark"] .id-card p {
+  color: #b9c7e2;
+}
+:root[data-theme="dark"] .id-card.id-navy {
+  background: linear-gradient(180deg, #131f38 0%, #0f182d 100%);
+  border-color: rgba(122, 162, 247, 0.22);
+}
+:root[data-theme="dark"] .id-card.id-navy .id-ico {
+  background: rgba(122, 162, 247, 0.16);
+  color: #93b8ff;
+}
+:root[data-theme="dark"] .id-card.id-navy h3 {
+  color: #c5d9ff;
+}
+:root[data-theme="dark"] .id-card.id-pink {
+  background: linear-gradient(180deg, #1d1832 0%, #11182c 100%);
+  border-color: rgba(244, 143, 184, 0.24);
+}
+:root[data-theme="dark"] .id-card.id-pink .id-ico {
+  background: rgba(244, 143, 184, 0.16);
+  color: #ffa8cb;
+}
+:root[data-theme="dark"] .id-card.id-pink h3 {
+  color: #ffb8d4;
+}
+:root[data-theme="dark"] .id-card.id-gold {
+  background: linear-gradient(180deg, #1b1c2e 0%, #10182b 100%);
+  border-color: rgba(244, 201, 93, 0.22);
+}
+:root[data-theme="dark"] .id-card.id-gold .id-ico {
+  background: rgba(244, 201, 93, 0.15);
+  color: #f4cf6b;
+}
+:root[data-theme="dark"] .id-card.id-gold h3 {
+  color: #f5dfb0;
+}
+
+:root[data-theme="dark"] .item,
+:root[data-theme="dark"] .pcard,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .cal,
+:root[data-theme="dark"] .cal-card {
+  background: var(--surface);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .item:hover,
+:root[data-theme="dark"] .pcard:hover {
+  border-color: rgba(122, 162, 247, 0.35);
+  background: #152038;
+}
+:root[data-theme="dark"] .date {
+  background: #0c1527;
+  border-color: rgba(122, 162, 247, 0.2);
+}
+:root[data-theme="dark"] .smenu {
+  background: linear-gradient(170deg, #14223d 0%, #0d1629 100%);
+  border: 1px solid rgba(122, 162, 247, 0.18);
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.7);
+}
+:root[data-theme="dark"] .sysbox {
+  background: linear-gradient(165deg, #14223d 0%, #0d1629 100%);
+  border: 1px solid rgba(122, 162, 247, 0.18);
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.7);
+}
+:root[data-theme="dark"] .sys {
+  background: rgba(17, 26, 46, 0.88);
+  border-color: rgba(148, 179, 232, 0.16);
+}
+:root[data-theme="dark"] .sys:hover {
+  background: #182542;
+  border-color: rgba(244, 143, 184, 0.38);
+}
+:root[data-theme="dark"] .cal-bar,
+:root[data-theme="dark"] .cal-foot {
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .day {
+  background: rgba(12, 21, 39, 0.55);
+  border-color: rgba(148, 179, 232, 0.1);
+}
+:root[data-theme="dark"] .day:hover {
+  background: #16233e;
+  border-color: rgba(122, 162, 247, 0.32);
+}
+:root[data-theme="dark"] .day.blank {
+  background: transparent;
+  border-color: transparent;
+}
+:root[data-theme="dark"] .day.today {
+  background: rgba(122, 162, 247, 0.14);
+  border-color: rgba(122, 162, 247, 0.55);
+}
+:root[data-theme="dark"] .news-search,
+:root[data-theme="dark"] .cal-tools input,
+:root[data-theme="dark"] .panel input {
+  background: #0c1527;
+  border-color: rgba(148, 179, 232, 0.2);
+  color: var(--text);
+}
+:root[data-theme="dark"] .news-more-btn {
+  background: #111a2e;
+  border-color: rgba(122, 162, 247, 0.28);
+  color: #a8c5ff;
+}
+:root[data-theme="dark"] .news-more-btn:hover {
+  background: #17233d;
+  border-color: var(--primary2);
+  color: #ffc2da;
+}
+:root[data-theme="dark"] footer {
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+:root[data-theme="dark"] .banner {
+  border: 1px solid rgba(148, 179, 232, 0.16);
+  box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.72);
+}
+:root[data-theme="dark"] .admin-dialog {
+  background: #0f182d;
+  border: 1px solid rgba(148, 179, 232, 0.18);
+}
+:root[data-theme="dark"] .acard {
+  background: #0b1323;
+  border-color: rgba(148, 179, 232, 0.14);
 }
 :root[data-theme="dark"] .admin-size-warn {
   color: #fbbf24 !important;
